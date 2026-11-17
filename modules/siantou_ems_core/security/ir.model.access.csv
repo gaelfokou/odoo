@@ -137,6 +137,12 @@ timetable_copy_wizard_admin,timetable_copy_wizard.admin,model_timetable_copy_wiz
 class_copy_wizard_user,class_copy_wizard.user,model_class_copy_wizard,,1,0,0,0
 class_copy_wizard_admin,class_copy_wizard.admin,model_class_copy_wizard,,1,1,1,1
 
+data_copy_type_user,data_copy_type.user,model_data_copy_type,,1,0,0,0
+data_copy_type_admin,data_copy_type.admin,model_data_copy_type,,1,1,1,1
+
+data_copy_wizard_user,data_copy_wizard.user,model_data_copy_wizard,,1,0,0,0
+data_copy_wizard_admin,data_copy_wizard.admin,model_data_copy_wizard,,1,1,1,1
+
 teacher_filter_wizard_user,teacher_filter_wizard.user,model_teacher_filter_wizard,,1,0,0,0
 teacher_filter_wizard_admin,teacher_filter_wizard.admin,model_teacher_filter_wizard,,1,1,1,1
 
