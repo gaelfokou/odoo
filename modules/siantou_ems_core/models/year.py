@@ -129,7 +129,7 @@ class Year(models.Model):
                         active_user_ids = [(4, self.env.user.id)]
                         year.sudo().write({'active_user_ids': active_user_ids})
         data = []
-        years = self.env['siantou.ems.core.year'].sudo().search([])
+        years = self.env['siantou.ems.core.year'].sudo().search([], order='name desc')
         years = list(years)
         for year in years:
             key = {}

@@ -70,7 +70,7 @@ class DeSchool(http.Controller):
                 ('partner_id', '=', stm_line_obj.partner_id.id),
                 ('payment_state', 'in', ['paid', 'partial'])
             ], 
-            order='invoice_date_due ASC, id ASC'
+            order='invoice_date_due asc, id asc'
         )
         redevances_non_payees = http.request.env['account.move'].sudo().search([
             ('move_type', '=', 'out_invoice'),
@@ -134,9 +134,20 @@ class DeSchool(http.Controller):
 
 
     @http.route('/api/v1/pays', type="http", methods=['GET'], cors="*", website=True, auth="public")
-    def list_country(self, **kwargs):
+    def list_country(self, **kw):
         datas = []
-        pays = http.request.env['siantou.ems.core.country'].sudo().search([])
+        year = kw.get('year')
+        if year:
+            year_id = http.request.env['siantou.ems.core.year'].sudo().search(
+                [('id', '=', int(year)),],
+                limit=1
+            )
+        else:
+            year_id = http.request.env['siantou.ems.core.year'].sudo().search(
+                [('is_active', '=', True),],
+                limit=1
+            )
+        pays = http.request.env['siantou.ems.core.country'].sudo().search([('year_id', '=', year_id.id)])
         for p in pays:
             datas.append({
                 'id': p.id,
@@ -150,16 +161,15 @@ class DeSchool(http.Controller):
 
 
     @http.route('/api/v1/years', type="http", methods=['GET'], cors="*", website=True, auth="public")
-    def list_years(self, **kwargs):
+    def list_years(self, **kw):
         data = []
-        years = http.request.env['siantou.ems.core.year'].sudo().search([('is_active', '=', False)])
-        # _logger.info(f"=========== API years :: {years}")
+        years = http.request.env['siantou.ems.core.year'].sudo().search([], order='name desc')
         for year in years:
             data.append({
                 'id': year.id,
                 'name': year.name,
+                'is_active': year.is_active,
             })
-        # _logger.info(f"=========== API years :: {data}")
         if data:
             return http.Response(
                 json.dumps({
@@ -222,10 +232,17 @@ class DeSchool(http.Controller):
     def list_courses(self, **kw):
         data = []
         cycles = []
-        year_id = http.request.env['siantou.ems.core.year'].sudo().search(
-            [('is_active', '=', True),],
-            limit=1
-        )
+        year = kw.get('year')
+        if year:
+            year_id = http.request.env['siantou.ems.core.year'].sudo().search(
+                [('id', '=', int(year)),],
+                limit=1
+            )
+        else:
+            year_id = http.request.env['siantou.ems.core.year'].sudo().search(
+                [('is_active', '=', True),],
+                limit=1
+            )
 
         #=== récupération de la session d'admission active de l'année active
         session_ids = http.request.env['siantou.session'].sudo().search(
@@ -310,7 +327,7 @@ class DeSchool(http.Controller):
 
 
     @http.route('/api/v1/<int:id>/etudiants', type="http", methods=['GET'], cors="*", website=True, auth="public")
-    def get_etudiant_by_id(self, id,**kw):
+    def get_etudiant_by_id(self, id, **kw):
         try:
             # _logger.info(f"=========== id:: {id}")
             year_id = http.request.env['siantou.ems.core.year'].sudo().search(
@@ -390,7 +407,7 @@ class DeSchool(http.Controller):
 
 
     @http.route('/api/v1/etudiants/<int:id>/upload/docs', type="http", methods=['post'], cors="*", website=True, auth="public", csrf=False)
-    def upload_doc_etudiant_by_id(self, id,**kw):
+    def upload_doc_etudiant_by_id(self, id, **kw):
         documents = []
         try:
             year_id = http.request.env['siantou.ems.core.year'].sudo().search(
@@ -453,7 +470,7 @@ class DeSchool(http.Controller):
 
 
     @http.route('/api/v1/save', type="http", methods=['POST'], cors="*", website=True, auth="public", csrf=False)
-    def admission_form_submit(self, **kwargs):
+    def admission_form_submit(self, **kw):
         data = json.loads(http.request.httprequest.data)
         # _logger.info(f"=========== data :: {data}")
         is_existing = True
@@ -601,7 +618,7 @@ class DeSchool(http.Controller):
 
 
     @http.route('/api/v1/student-old/checking', type="http", methods=['POST'], cors="*", website=True, auth="public", csrf=False)
-    def check_old_student(self, **kwargs):
+    def check_old_student(self, **kw):
         data = json.loads(http.request.httprequest.data)
         # _logger.info(f"=========== matricule :: {data['matricule']}")
         etudiant = http.request.env['oe.school.student'].sudo().search(
@@ -645,7 +662,7 @@ class DeSchool(http.Controller):
 
 
     @http.route('/api/v1/student-old/save', type="http", methods=['POST'], cors="*", website=True, auth="public", csrf=False)
-    def admission_form_submit_old_student(self, **kwargs):
+    def admission_form_submit_old_student(self, **kw):
         data = json.loads(http.request.httprequest.data)
         # _logger.info(f"=========== data :: {data}")
         is_existing = True
@@ -923,7 +940,7 @@ class DeSchool(http.Controller):
 
 
     @http.route('/api/v1/concours/save', type="http", methods=['POST'], cors="*", website=True, auth="public", csrf=False)
-    def admission_competition_submit(self, **kwargs):
+    def admission_competition_submit(self, **kw):
         data = json.loads(http.request.httprequest.data)
         # _logger.info(f"=========== data :: {data}")
 
@@ -1035,7 +1052,7 @@ class DeSchool(http.Controller):
 #========================================================================================================================================
 #========================================================================================================================================
     @http.route('/api/v1/field-study/change', type="http", methods=['POST'], cors="*", website=True, auth="public", csrf=False)
-    def field_study_change_submit(self, **kwargs):
+    def field_study_change_submit(self, **kw):
         data = json.loads(http.request.httprequest.data)
         # _logger.info(f"=========== data :: {data}")
 
