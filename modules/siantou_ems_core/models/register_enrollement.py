@@ -123,7 +123,7 @@ class SessionEnrollment(models.Model):
     def start_admission(self):
         for record in self:
             for  c in record.cycle_ids:
-                self.env["siantou.session.registre"].create({
+                self.env['siantou.session.registre'].create({
                         "name":'Reg_'+c.name,
                         "start_date": record.start_date,
                         "end_date": record.end_date,
@@ -139,7 +139,7 @@ class SessionEnrollment(models.Model):
 
     def close_register(self):
         for record in self:
-            registres = self.env["siantou.session.registre"].search([('session_id', '=', self.id)])
+            registres = self.env['siantou.session.registre'].search([('session_id', '=', self.id)])
             for reg in registres:
                 for stud in reg.admission_ids:
                     if stud.status not in ['transfer', 'rej']:
@@ -150,7 +150,7 @@ class SessionEnrollment(models.Model):
 
 
 class SessionRegisterEnrollment(models.Model):
-    _name = "siantou.session.registre"
+    _name = 'siantou.session.registre'
     _inherit = 'mail.thread'
     _description = 'Registre d\'admission'
     _order = 'id desc'
@@ -197,11 +197,10 @@ class SessionRegisterEnrollment(models.Model):
         tracking=True
     )
 
-    is_active = fields.Boolean(default=True)
+    is_active = fields.Boolean(string='Actif ?', related='session_id.is_active')
 
     year_id = fields.Many2one('siantou.ems.core.year',
         string='Année académique',
-        readonly=True,
         related='session_id.year_id'
     )
 

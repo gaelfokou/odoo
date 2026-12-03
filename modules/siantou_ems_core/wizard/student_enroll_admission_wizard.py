@@ -69,7 +69,7 @@ class StudentEnrollmentAdmissionWizard(models.TransientModel):
             # _logger.info(self.student_enroll_id.cycle_id.name)
 
             year_id = self.env['siantou.ems.core.year'].search(
-                [('is_active', '=', True),],
+                [('is_active', '=', True)],
                 limit=1
             )
 
@@ -120,7 +120,7 @@ class StudentEnrollmentAdmissionWizard(models.TransientModel):
                                     'level_id': self.student_enroll_id.level_id.id,
                                     'field_of_study_id': self.student_enroll_id.field_of_study_id.id,
                                     'cycle_id': self.student_enroll_id.field_of_study_id.cycle_id.id,
-                                    'type_inclusion_fee':structure_frais_inscript_id.type_inclusion_fee,
+                                    'type_inclusion_fee': structure_frais_inscript_id.type_inclusion_fee,
                                     'ecole_id': self.student_enroll_id.field_of_study_id.school_id.id,
                                     'specialite_id': self.student_enroll_id.specialty_id.id,
                                     'ref': f"Frais {structure_frais_inscript_id.type_frais_id.name} de {self.student_enroll_id.name}",
@@ -180,7 +180,7 @@ class StudentEnrollmentAdmissionWizard(models.TransientModel):
                                     'level_id': self.student_enroll_id.level_id.id,
                                     'field_of_study_id': self.student_enroll_id.field_of_study_id.id,
                                     'cycle_id': self.student_enroll_id.field_of_study_id.cycle_id.id,
-                                    'type_inclusion_fee':structure_frais_id.type_inclusion_fee,
+                                    'type_inclusion_fee': structure_frais_id.type_inclusion_fee,
                                     'ecole_id': self.student_enroll_id.field_of_study_id.school_id.id,
                                     'specialite_id': self.student_enroll_id.specialty_id.id,
                                     'ref': f"Frais de {fee_line.name} de {self.student_enroll_id.name}",
@@ -237,7 +237,7 @@ class StudentEnrollmentAdmissionWizard(models.TransientModel):
                                     'level_id': self.student_enroll_id.level_id.id,
                                     'field_of_study_id': self.student_enroll_id.field_of_study_id.id,
                                     'cycle_id': self.student_enroll_id.field_of_study_id.cycle_id.id,
-                                    'type_inclusion_fee':struct_spec_id.type_inclusion_fee,
+                                    'type_inclusion_fee': struct_spec_id.type_inclusion_fee,
                                     'ecole_id': self.student_enroll_id.field_of_study_id.school_id.id,
                                     'specialite_id': self.student_enroll_id.specialty_id.id,
                                     'ref': f"Frais {struct_spec_id.type_frais_id.name} de {self.student_enroll_id.name}",

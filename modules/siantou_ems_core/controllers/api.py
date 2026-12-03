@@ -26,15 +26,12 @@ class DeSchool(http.Controller):
         data = {}
         now = datetime.now()
         date_str = now.strftime("%d/%m/%Y à %H:%M:%S")
-        # _logger.info(f"============ stm_line_id :: {stm_line_id}")
-        # _logger.info(f"============ partner_id :: {partner_id}")
 
         stm_line_obj = http.request.env['account.bank.statement.line'].sudo().search([
                 ('id', '=', stm_line_id)
             ],
             limit=1
         )
-        # _logger.info(f"============ stm_line_obj :: {stm_line_obj}")
         enrollement = http.request.env['oe.school.student'].sudo().search([('partner_id', '=', partner_id)], limit=1)
         annee_academique = enrollement.year_id
         if not enrollement.year_id:
@@ -60,7 +57,7 @@ class DeSchool(http.Controller):
             'anne_academique': annee_academique.name,
             'date': date,
             'numero_recu': stm_line_obj.move_id.name,
-            # 'logo':image_data,
+            # 'logo': image_data,
             'montant_verse': formatLang(http.request.env, stm_line_obj.amount, currency_obj=stm_line_obj.currency_id),
         }
 
@@ -84,7 +81,6 @@ class DeSchool(http.Controller):
                 ('state', '=', 'validate')
             ]
         )
-        # _logger.info(f"======= redevances_paiement_partiel_ou_total :: {redevances_paiement_partiel_ou_total}")
         for redevance in redevances_paiement_partiel_ou_total:
             # if not redevance.invoice_payments_widget:
             #     continue
@@ -97,7 +93,7 @@ class DeSchool(http.Controller):
                     'code': redevance.name,
                     'libelle': redevance.ref,
                     'montant_recu': f"{float(amount)}  FCFA",
-                    'observation': [{'date':info['date'].strftime("%d/%m/%Y"),'montant_recu':info['amount_company_currency']} for info in info_sur_paiements],
+                    'observation': [{'date': info['date'].strftime("%d/%m/%Y"),'montant_recu': info['amount_company_currency']} for info in info_sur_paiements],
                 }
                 amount_total_recu += amount
                 for moratoire_line_id in moratoire_line_ids:
@@ -139,12 +135,12 @@ class DeSchool(http.Controller):
         year = kw.get('year')
         if year:
             year_id = http.request.env['siantou.ems.core.year'].sudo().search(
-                [('id', '=', int(year)),],
+                [('id', '=', int(year))],
                 limit=1
             )
         else:
             year_id = http.request.env['siantou.ems.core.year'].sudo().search(
-                [('is_active', '=', True),],
+                [('is_active', '=', True)],
                 limit=1
             )
         pays = http.request.env['siantou.ems.core.country'].sudo().search([('year_id', '=', year_id.id)])
@@ -195,7 +191,7 @@ class DeSchool(http.Controller):
         pays = http.request.env['siantou.ems.core.country'].sudo().search([('id', '=', id_country)], limit=1)
         if pays:
             regions = http.request.env['siantou.ems.core.region'].sudo().search([('country_id', '=', pays.id)])
-            datas =[{'id':reg.id, 'name': reg.name, 'year': {'id': reg.year_id.id, 'name': reg.year_id.name}} for reg in regions]
+            datas =[{'id': reg.id, 'name': reg.name, 'year': {'id': reg.year_id.id, 'name': reg.year_id.name}} for reg in regions]
 
         return http.Response(
             json.dumps(datas)
@@ -208,7 +204,7 @@ class DeSchool(http.Controller):
         region = http.request.env['siantou.ems.core.region'].sudo().search([('id', '=', id_region)], limit=1)
         if region:
             cities = http.request.env['siantou.ems.core.city'].sudo().search([('region_id', '=', region.id)])
-            datas=[{'id':city.id, 'name': city.name, 'year': {'id': city.year_id.id, 'name': city.year_id.name}} for city in cities]
+            datas=[{'id': city.id, 'name': city.name, 'year': {'id': city.year_id.id, 'name': city.year_id.name}} for city in cities]
 
         return http.Response(
             json.dumps(datas)
@@ -221,7 +217,7 @@ class DeSchool(http.Controller):
         city = http.request.env['siantou.ems.core.city'].sudo().search([('id', '=', id_city)], limit=1)
         if city:
             quarters = http.request.env['siantou.ems.core.quarter'].sudo().search([('city_id', '=', city.id)])
-            datas=[{'id':quart.id, 'name': quart.name, 'year': {'id': quart.year_id.id, 'name': quart.year_id.name}} for quart in quarters]
+            datas=[{'id': quart.id, 'name': quart.name, 'year': {'id': quart.year_id.id, 'name': quart.year_id.name}} for quart in quarters]
 
         return http.Response(
             json.dumps(datas)
@@ -235,29 +231,25 @@ class DeSchool(http.Controller):
         year = kw.get('year')
         if year:
             year_id = http.request.env['siantou.ems.core.year'].sudo().search(
-                [('id', '=', int(year)),],
+                [('id', '=', int(year))],
                 limit=1
             )
         else:
             year_id = http.request.env['siantou.ems.core.year'].sudo().search(
-                [('is_active', '=', True),],
+                [('is_active', '=', True)],
                 limit=1
             )
 
         #=== récupération de la session d'admission active de l'année active
         session_ids = http.request.env['siantou.session'].sudo().search(
-            [
-                ('is_active', '=', True),
-                ('year_id', '=', year_id.id),
-            ]
+            [('year_id', '=', year_id.id)]
         )
-        # _logger.info(session_ids)
-        if session_ids:
+        session_ids = list(session_ids)
+        if len(session_ids) > 0:
             for session_id in session_ids:
                 for cycle_id in session_id.cycle_ids:
                     cycles.append(cycle_id)
 
-        # _logger.info(f"=========== API cycles :: {cycles}")
         if cycles:
             for cycle in cycles:
                 level_ids = cycle.level_ids
@@ -285,7 +277,6 @@ class DeSchool(http.Controller):
                         'diplo_requis': [{'id': diplo.id, 'name': diplo.name} for diplo in diplo_requis_ids]
                     })
 
-            # _logger.info(f"=========== data :: {data}")
             if data:
                 return http.Response(
                     json.dumps({
@@ -320,7 +311,7 @@ class DeSchool(http.Controller):
         specialty_id = http.request.env['siantou.ems.core.specialty'].sudo().search([('id', '=', id)], limit=1)
         if specialty_id:
             options = http.request.env['siantou.ems.core.option'].sudo().search([('specialty_id', '=', specialty_id.id)])
-            datas=[{'id':opt.id, 'name': opt.name} for opt in options]
+            datas=[{'id': opt.id, 'name': opt.name} for opt in options]
         return http.Response(
             json.dumps(datas)
         )
@@ -329,9 +320,8 @@ class DeSchool(http.Controller):
     @http.route('/api/v1/<int:id>/etudiants', type="http", methods=['GET'], cors="*", website=True, auth="public")
     def get_etudiant_by_id(self, id, **kw):
         try:
-            # _logger.info(f"=========== id:: {id}")
             year_id = http.request.env['siantou.ems.core.year'].sudo().search(
-                [('is_active', '=', True),],
+                [('is_active', '=', True)],
                 limit=1
             )
             etudiant = http.request.env['oe.school.student.enrollment'].sudo().search([
@@ -340,15 +330,12 @@ class DeSchool(http.Controller):
                 ],
                 limit=1
             )
-            # _logger.info(f'=================Étudiant :: {etudiant}')
-            # _logger.info(f'=================Étudiant :: {etudiant}')
-            # _logger.info(f'=================year_id :: {year_id.name}')
             if etudiant:
                 return http.Response(
                     json.dumps({
                         'status': 'success',
-                        'etudiant_id':etudiant.id,
-                        'code_enrol':etudiant.code_enrol,
+                        'etudiant_id': etudiant.id,
+                        'code_enrol': etudiant.code_enrol,
                         'diplo_requis_ids':[dipl.name for dipl in etudiant.diplo_requis_ids]
                     })
                 )
@@ -411,7 +398,7 @@ class DeSchool(http.Controller):
         documents = []
         try:
             year_id = http.request.env['siantou.ems.core.year'].sudo().search(
-                [('is_active', '=', True),],
+                [('is_active', '=', True)],
                 limit=1
             )
             etudiant = http.request.env['oe.school.student.enrollment'].sudo().search([
@@ -450,7 +437,7 @@ class DeSchool(http.Controller):
                 return http.Response(
                     json.dumps({
                         'status': 'success',
-                        'etudiant_id':etudiant.id,
+                        'etudiant_id': etudiant.id,
                     })
                 )
             else:
@@ -472,7 +459,6 @@ class DeSchool(http.Controller):
     @http.route('/api/v1/save', type="http", methods=['POST'], cors="*", website=True, auth="public", csrf=False)
     def admission_form_submit(self, **kw):
         data = json.loads(http.request.httprequest.data)
-        # _logger.info(f"=========== data :: {data}")
         is_existing = True
 
         try:
@@ -494,8 +480,6 @@ class DeSchool(http.Controller):
 
             del(data['specialites'])
 
-            # _logger.info(f"=========== specialites :: {specialites}")
-
             #=== Get matricule generated
             code_enrol = self.generate_code()
             while is_existing:
@@ -508,7 +492,7 @@ class DeSchool(http.Controller):
                     is_existing = False
 
             year_id = http.request.env['siantou.ems.core.year'].sudo().search(
-                [('is_active', '=', True),],
+                [('is_active', '=', True)],
                 limit=1
             )
             #=== récupération de la session d'admission active
@@ -584,7 +568,7 @@ class DeSchool(http.Controller):
                             return http.Response(
                                 json.dumps({
                                     'status': 'success',
-                                    'etudiant_id':etudiant.id,
+                                    'etudiant_id': etudiant.id,
                                 })
                             )
                     else:
@@ -620,7 +604,6 @@ class DeSchool(http.Controller):
     @http.route('/api/v1/student-old/checking', type="http", methods=['POST'], cors="*", website=True, auth="public", csrf=False)
     def check_old_student(self, **kw):
         data = json.loads(http.request.httprequest.data)
-        # _logger.info(f"=========== matricule :: {data['matricule']}")
         etudiant = http.request.env['oe.school.student'].sudo().search(
             [
                 ('matricule', '=', data['matricule']),
@@ -628,27 +611,25 @@ class DeSchool(http.Controller):
             limit=1
         )
 
-        # _logger.info(f"=========== etudiant :: {etudiant}")
         if etudiant:
             return http.Response(
                 json.dumps({
                     'status': 200,
                     'data': {
-                        'id':etudiant.id,
-                        'last_name':etudiant.last_name,
-                        'first_name':etudiant.first_name,
-                        'date_naissance':f"{etudiant.date_naissance}",
-                        'lieu_naissance':etudiant.lieu_naissance if etudiant.lieu_naissance else '',
-                        'sexe':etudiant.sexe,
-                        'situat_matri':etudiant.situat_matri,
-
-                        'matricule':etudiant.matricule,
-                        'cycle_id':etudiant.cycle_id.id,
-                        'specialty_id':etudiant.specialty_id.id,
-                        'option_id':etudiant.option_id.id if etudiant.option_id else '',
-                        'type_cour':etudiant.type_cour,
-                        'niveau':etudiant.level_id.id,
-                        'anne_acad_id':etudiant.year_id.id,
+                        'id': etudiant.id,
+                        'last_name': etudiant.last_name,
+                        'first_name': etudiant.first_name,
+                        'date_naissance': f"{etudiant.date_naissance}",
+                        'lieu_naissance': etudiant.lieu_naissance if etudiant.lieu_naissance else '',
+                        'sexe': etudiant.sexe,
+                        'situat_matri': etudiant.situat_matri,
+                        'matricule': etudiant.matricule,
+                        'cycle_id': etudiant.cycle_id.id,
+                        'specialty_id': etudiant.specialty_id.id,
+                        'option_id': etudiant.option_id.id if etudiant.option_id else '',
+                        'type_cour': etudiant.type_cour,
+                        'niveau': etudiant.level_id.id,
+                        'anne_acad_id': etudiant.year_id.id,
                     },
                 })
             )
@@ -664,7 +645,6 @@ class DeSchool(http.Controller):
     @http.route('/api/v1/student-old/save', type="http", methods=['POST'], cors="*", website=True, auth="public", csrf=False)
     def admission_form_submit_old_student(self, **kw):
         data = json.loads(http.request.httprequest.data)
-        # _logger.info(f"=========== data :: {data}")
         is_existing = True
 
         try:
@@ -686,8 +666,6 @@ class DeSchool(http.Controller):
 
             del(data['specialites'])
 
-            # _logger.info(f"=========== specialites :: {specialites}")
-
             #=== Get matricule generated
             code_enrol = self.generate_code()
             while is_existing:
@@ -700,7 +678,7 @@ class DeSchool(http.Controller):
                     is_existing = False
 
             year_id = http.request.env['siantou.ems.core.year'].sudo().search(
-                [('is_active', '=', True),],
+                [('is_active', '=', True)],
                 limit=1
             )
             #=== récupération de la session d'admission active
@@ -789,7 +767,7 @@ class DeSchool(http.Controller):
                                     return http.Response(
                                         json.dumps({
                                             'status': 'success',
-                                            'etudiant_id':etudiant_enrollment.id,
+                                            'etudiant_id': etudiant_enrollment.id,
                                         })
                                     )
                             else:
@@ -822,7 +800,7 @@ class DeSchool(http.Controller):
                                 return http.Response(
                                     json.dumps({
                                         'status': 'success',
-                                        'etudiant_id':etudiant.id,
+                                        'etudiant_id': etudiant.id,
                                     })
                                 )
                         else:
@@ -869,25 +847,22 @@ class DeSchool(http.Controller):
         data = []
         cycles = []
         year_id = http.request.env['siantou.ems.core.year'].sudo().search(
-            [('is_active', '=', True),],
+            [('is_active', '=', True)],
             limit=1
         )
 
         #=== récupération de la session d'admission active de l'année active
         session_ids = http.request.env['siantou.session.competition'].sudo().search(
             [
-                ('is_active', '=', True),
                 ('year_id', '=', year_id.id),
                 ('state', '=', 'admission'),
             ]
         )
-
-        # _logger.info(session_ids)
-        if session_ids:
+        session_ids = list(session_ids)
+        if len(session_ids) > 0:
             for session_id in session_ids:
                 cycles.append(session_id.cycle_id)
 
-        # _logger.info(f"=========== API cycles :: {cycles}")
         if cycles:
             for cycle in cycles:
                 level_ids = cycle.level_ids
@@ -910,7 +885,6 @@ class DeSchool(http.Controller):
                         'niveaux': [{'id': niv.id, 'name': niv.name} for niv in level_ids],
                     })
 
-            # _logger.info(f"===========>>> data :: {data}")
             if data:
                 return http.Response(
                     json.dumps({
@@ -942,11 +916,10 @@ class DeSchool(http.Controller):
     @http.route('/api/v1/concours/save', type="http", methods=['POST'], cors="*", website=True, auth="public", csrf=False)
     def admission_competition_submit(self, **kw):
         data = json.loads(http.request.httprequest.data)
-        # _logger.info(f"=========== data :: {data}")
 
         try:
             year_id = http.request.env['siantou.ems.core.year'].sudo().search(
-                [('is_active', '=', True),],
+                [('is_active', '=', True)],
                 limit=1
             )
             #=== récupération de la session d'admission active
@@ -991,13 +964,12 @@ class DeSchool(http.Controller):
                     )
                     if not check_partner:
                         partner = http.request.env['res.partner'].sudo().create({
-                            "name":name
+                            "name": name
                         })
                     else:
                         partner = check_partner
                     data['partner_id'] = partner.id
 
-                    # _logger.info(f"=============  data :: {data}")
                     etudiant = http.request.env['oe.school.student.enrollment.competition'].sudo().search([
                         ('last_name', '=', data['last_name']),
                         ('first_name', '=', data['first_name']),
@@ -1013,7 +985,7 @@ class DeSchool(http.Controller):
                             return http.Response(
                                 json.dumps({
                                     'status': 'success',
-                                    'etudiant_id':etudiant.id,
+                                    'etudiant_id': etudiant.id,
                                 })
                             )
                     else:
@@ -1054,11 +1026,10 @@ class DeSchool(http.Controller):
     @http.route('/api/v1/field-study/change', type="http", methods=['POST'], cors="*", website=True, auth="public", csrf=False)
     def field_study_change_submit(self, **kw):
         data = json.loads(http.request.httprequest.data)
-        # _logger.info(f"=========== data :: {data}")
 
         try:
             year_id = http.request.env['siantou.ems.core.year'].sudo().search(
-                [('is_active', '=', True),],
+                [('is_active', '=', True)],
                 limit=1
             )
 
@@ -1103,7 +1074,7 @@ class DeSchool(http.Controller):
                 return http.Response(
                     json.dumps({
                         'status': 'success',
-                        'etudiant_id':etudiant.id,
+                        'etudiant_id': etudiant.id,
                     })
                 )
             else:

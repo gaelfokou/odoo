@@ -109,14 +109,14 @@ class CalendarEvent(models.Model):
                             'start_date': holiday_date,
                             'end_date': holiday_date,
                             'semester_id': semester.id,
-                            'is_public_holiday':True
+                            'is_public_holiday': True
                         })
                     else:
                         self.env['siantou.ems.core.calendar.event'].create({
                             'name': holiday_name,
                             'start_date': holiday_date,
                             'end_date': holiday_date,
-                            'is_public_holiday':True
+                            'is_public_holiday': True
                         })
 
             _logger.info(f'----------- tototototototo semester.name {semester.name} -----------')

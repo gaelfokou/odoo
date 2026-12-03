@@ -166,24 +166,24 @@ class FeeSpecial(models.Model):
             for line in rec:
                 amount_total += line.amount
                 factures.append({
-                    'name':f"Frais {rec.fee_structure_id.type_frais_id.name}",
-                    'amount_total':line.amount,
-                    'date_payment':line.date_payment,
-                    'currency_id':line.currency_id.name,
+                    'name': f"Frais {rec.fee_structure_id.type_frais_id.name}",
+                    'amount_total': line.amount,
+                    'date_payment': line.date_payment,
+                    'currency_id': line.currency_id.name,
                 })
             data = {
-                'model':rec,
+                'model': rec,
                 'payment_id':{
-                    'name':rec.name,
-                    'year':rec.academic_year_id.name,
+                    'name': rec.name,
+                    'year': rec.academic_year_id.name,
                 },
                 'student':{
-                    'name':rec.student_id.name,
-                    'matricule':rec.student_id.matricule,
-                    'level':rec.student_id.level_id.name,
-                    'field_of_study':rec.student_id.field_of_study_id.name,
+                    'name': rec.student_id.name,
+                    'matricule': rec.student_id.matricule,
+                    'level': rec.student_id.level_id.name,
+                    'field_of_study': rec.student_id.field_of_study_id.name,
                 },
-                'factures':factures,
+                'factures': factures,
                 'date': fields.date.today(),
                 'amount_total': amount_total,
             }

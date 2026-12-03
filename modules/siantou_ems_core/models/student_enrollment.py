@@ -230,25 +230,25 @@ class StudentEnrollment(models.Model):
                 limit=1
             )
             data = {
-                # 'ids':record.ids,
-                'model':record,
+                # 'ids': record.ids,
+                'model': record,
                 'payment_id':{
-                    'name':payment_id.name,
-                    'year':payment_id.year_id.name,
-                    'year':payment_id.year_id.name,
+                    'name': payment_id.name,
+                    'year': payment_id.year_id.name,
+                    'year': payment_id.year_id.name,
                 },
                 'student':{
-                    'name':record.name,
-                    'code_enrol':record.code_enrol,
-                    'level':record.level_id.name,
-                    'field_of_study':record.field_of_study_id.name,
+                    'name': record.name,
+                    'code_enrol': record.code_enrol,
+                    'level': record.level_id.name,
+                    'field_of_study': record.field_of_study_id.name,
                 },
                 'date': fields.date.today(),
                 'facture': {
-                    'name':f"INSCRIPTION {record.field_of_study_id.name} {record.level_id.name}",
-                    'amount':payment_id.amount,
-                    'date_payment':payment_id.date_payment,
-                    'currency_id':payment_id.currency_id.name,
+                    'name': f"INSCRIPTION {record.field_of_study_id.name} {record.level_id.name}",
+                    'amount': payment_id.amount,
+                    'date_payment': payment_id.date_payment,
+                    'currency_id': payment_id.currency_id.name,
                 },
             }
 

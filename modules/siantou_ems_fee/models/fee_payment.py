@@ -227,7 +227,7 @@ class FeePayment(models.Model):
                         'amount_total': line.fee_amount,
                         'to_pay': True,
                         'pay_complet': True,
-                        'mode_payment':rec.mode_payment,
+                        'mode_payment': rec.mode_payment,
                         'date_payment': rec.date_payment
                     })
                     montant_total_remplit+=line.fee_amount
@@ -252,7 +252,7 @@ class FeePayment(models.Model):
                     'amount_total': _amount,
                     'to_pay': True,
                     'pay_complet': False,
-                    'mode_payment':rec.mode_payment,
+                    'mode_payment': rec.mode_payment,
                     'date_payment': rec.date_payment
                 })
 
@@ -312,25 +312,25 @@ class FeePayment(models.Model):
             for line in rec.facture_ids:
                 amount_total += line.amount_total
                 factures.append({
-                    'name':line.structure_frais_line_id.name,
-                    'amount_total':line.amount_total,
-                    'date_payment':line.date_payment,
-                    'currency_id':line.currency_id.name,
+                    'name': line.structure_frais_line_id.name,
+                    'amount_total': line.amount_total,
+                    'date_payment': line.date_payment,
+                    'currency_id': line.currency_id.name,
                 })
             data = {
-                # 'ids':rec.ids,
-                'model':rec,
+                # 'ids': rec.ids,
+                'model': rec,
                 'payment_id':{
-                    'name':rec.name,
-                    'year':rec.year_id.name,
+                    'name': rec.name,
+                    'year': rec.year_id.name,
                 },
                 'student':{
-                    'name':rec.student_id.name,
-                    'matricule':rec.student_id.matricule,
-                    'level':rec.student_id.level_id.name,
-                    'field_of_study':rec.student_id.field_of_study_id.name,
+                    'name': rec.student_id.name,
+                    'matricule': rec.student_id.matricule,
+                    'level': rec.student_id.level_id.name,
+                    'field_of_study': rec.student_id.field_of_study_id.name,
                 },
-                'factures':factures,
+                'factures': factures,
                 'date': fields.date.today(),
                 'amount_total': amount_total,
             }

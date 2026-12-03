@@ -129,9 +129,9 @@ class FeeStructure(models.Model):
                     parties = self.diviser_montant(rec.amount_total, rec.nbre_tranche)
                     for i, amount in enumerate(parties):
                         rec.fee_type_ids = [(0, 0, {
-                            'name':f"{i+1}_tranche",
-                            'fee_structure_id':rec.id,
-                            'fee_amount':amount,
+                            'name': f"{i+1}_tranche",
+                            'fee_structure_id': rec.id,
+                            'fee_amount': amount,
                         })]
                 if rec.nbre_tranche<=0:
                     raise ValidationError("""Aucune Le nombre de tranche doit être supérieur à 1""")

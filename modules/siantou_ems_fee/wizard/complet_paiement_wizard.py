@@ -145,18 +145,18 @@ class FeeToCompleteFeePaymentWizard(models.TransientModel):
                             if amount_reste<=0:
                                 if amount_reste==0:
                                     pay_line.update({
-                                        'amount_total':pay_line.amount_total + self.amount,
+                                        'amount_total': pay_line.amount_total + self.amount,
                                         'pay_complet': True,
                                     })
                                 if amount_reste<0:
                                     pay_line.update({
-                                        'amount_total':pay_line.amount_total + self.amount,
+                                        'amount_total': pay_line.amount_total + self.amount,
                                         'pay_complet': False,
                                     })
                                 price_unit = self.amount
                             if amount_reste>0:
                                 pay_line.update({
-                                    'amount_total':pay_line.amount_total + amount_to_add,
+                                    'amount_total': pay_line.amount_total + amount_to_add,
                                     'pay_complet': True,
                                 })
                                 price_unit = amount_to_add
@@ -242,13 +242,13 @@ class FeeToCompleteFeePaymentWizard(models.TransientModel):
                 rest_diff = structure_frais_scol_id.amount_total-amout_payment_total
                 if rest_diff==0:
                     self.payment_id.update({
-                        'amount':amout_payment_total,
+                        'amount': amout_payment_total,
                         'amount_rest': 0.0,
                         'status': 'all'
                     })
                 if rest_diff>0:
                     self.payment_id.update({
-                        'amount':amout_payment_total,
+                        'amount': amout_payment_total,
                         'amount_rest': rest_diff,
                         'status': 'none_all'
                     })
