@@ -192,10 +192,10 @@ class DeSchool(http.Controller):
     @http.route('/api/v1/pays/<int:id_country>/regions', type="http", methods=['GET'], cors="*", website=True, auth="public")
     def list_region_of_country(self, id_country):
         datas = []
-        p = http.request.env['siantou.ems.core.country'].sudo().search([('id', '=', id_country)], limit=1)
-        if len(p)>0:
-            regions = http.request.env['siantou.ems.core.region'].sudo().search([('country_id', '=', p.id)])
-            datas =[{'id':reg.id, 'name': reg.name} for reg in regions]
+        pays = http.request.env['siantou.ems.core.country'].sudo().search([('id', '=', id_country)], limit=1)
+        if pays:
+            regions = http.request.env['siantou.ems.core.region'].sudo().search([('country_id', '=', pays.id)])
+            datas =[{'id':reg.id, 'name': reg.name, 'year': {'id': reg.year_id.id, 'name': reg.year_id.name}} for reg in regions]
 
         return http.Response(
             json.dumps(datas)
@@ -205,10 +205,10 @@ class DeSchool(http.Controller):
     @http.route('/api/v1/regions/<int:id_region>/cities', type="http", methods=['GET'], cors="*", website=True, auth="public")
     def list_cities_of_region(self, id_region):
         datas = []
-        region_id = http.request.env['siantou.ems.core.region'].sudo().search([('id', '=', id_region)], limit=1)
-        if region_id:
-            cities = http.request.env['siantou.ems.core.city'].sudo().search([('region_id', '=', region_id.id)])
-            datas=[{'id':city.id, 'name': city.name} for city in cities]
+        region = http.request.env['siantou.ems.core.region'].sudo().search([('id', '=', id_region)], limit=1)
+        if region:
+            cities = http.request.env['siantou.ems.core.city'].sudo().search([('region_id', '=', region.id)])
+            datas=[{'id':city.id, 'name': city.name, 'year': {'id': city.year_id.id, 'name': city.year_id.name}} for city in cities]
 
         return http.Response(
             json.dumps(datas)
@@ -219,9 +219,9 @@ class DeSchool(http.Controller):
     def list_quarters_of_city(self, id_city):
         datas = []
         city = http.request.env['siantou.ems.core.city'].sudo().search([('id', '=', id_city)], limit=1)
-        if len(city)>0:
+        if city:
             quarters = http.request.env['siantou.ems.core.quarter'].sudo().search([('city_id', '=', city.id)])
-            datas=[{'id':quart.id, 'name': quart.name} for quart in quarters]
+            datas=[{'id':quart.id, 'name': quart.name, 'year': {'id': quart.year_id.id, 'name': quart.year_id.name}} for quart in quarters]
 
         return http.Response(
             json.dumps(datas)
