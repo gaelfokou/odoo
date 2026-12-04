@@ -656,7 +656,7 @@ class Student(models.Model):
                     ('type_cour', '=', vals['type_cour']),
                 ], limit=1)
                 if not class_id:
-                    raise UserError('Aucune classe trouvée')
+                    raise UserError('Aucune classe trouvée!')
                     # class_id = self.env['siantou.ems.core.class'].create({
                     #     'school_id': vals['school_id'],
                     #     'field_of_study_id': vals['field_of_study_id'],
@@ -802,7 +802,7 @@ class Student(models.Model):
         students = self.env['oe.school.student'].browse(active_ids)
         students = list(students)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
         report_data = self.env['student.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -821,7 +821,7 @@ class Student(models.Model):
                 break
 
         if len(data['docdata']['student_data']) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_student')
         report_action.update({
             'name': '{} PDF'.format(data['docdata']['title']),

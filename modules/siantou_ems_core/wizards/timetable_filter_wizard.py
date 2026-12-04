@@ -712,7 +712,7 @@ class TimetableFilterWizard(models.TransientModel):
         self.start_date = datetime.strptime(start_date, DATE_FORMAT_FR).date()
 
         if len(all_data['docdata'].keys()) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_timetable_percentage')
         report_action.update({
             'name': '{} du {}-{} PDF'.format(all_data['docdata']['title'], start_date, end_date),
@@ -931,7 +931,7 @@ class TimetableFilterWizard(models.TransientModel):
         self.env['ir.config_parameter'].sudo().set_param(f'siantou.filter_user_{self.env.user.id}', title)
 
         if len(timetable_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise UserError('Aucune donnée sélectionnée!')
         report_data = self.env['timetable.print.wizard'].create({})
         data = report_data.print_timetable_percentage_report_data(domains=domain, all_domains=all_domain, school=self.school_id, status=self.status, sort_type=sort_type, print_type=self.print_type)
 
@@ -941,7 +941,7 @@ class TimetableFilterWizard(models.TransientModel):
             data['docdata']['title'] = '{} {}'.format(data['docdata']['title'], self.level_id.name)
 
         if len(data['docdata']['timetable_percentage_data'].keys()) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
         if print_percentage:
             start_date = datetime.strftime(self.start_date, DATE_FORMAT_FR)
             end_date = datetime.strftime(self.end_date, DATE_FORMAT_FR)
@@ -1062,7 +1062,7 @@ class TimetableFilterWizard(models.TransientModel):
         self.start_date = datetime.strptime(start_date, DATE_FORMAT_FR).date()
 
         if len(all_data['docdata'].keys()) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_timetable_percentage')
         report_action.update({
             'name': '{} du {}-{} PDF'.format(all_data['docdata']['title'], start_date, end_date),
@@ -1433,7 +1433,7 @@ class TimetableFilterWizard(models.TransientModel):
         end_date = datetime.strftime(self.end_date, DATE_FORMAT_FR)
 
         if len(data['docdata']['timetable_percentage_data'].keys()) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_timetable_hour_percentage')
         report_action.update({
             'name': '{} du {}-{} PDF'.format(title, start_date, end_date),
@@ -1855,7 +1855,7 @@ class TimetableFilterWizard(models.TransientModel):
         end_date = datetime.strftime(self.end_date, DATE_FORMAT_FR)
 
         if len(data['docdata']['timetable_consumption_hour_data'].keys()) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_timetable_consumption_hour')
         report_action.update({
             'name': '{} du {}-{} PDF'.format(title, start_date, end_date),
@@ -2194,7 +2194,7 @@ class TimetableFilterWizard(models.TransientModel):
         end_date = datetime.strftime(self.end_date, DATE_FORMAT_FR)
 
         if len(data['docdata']['timetable_hour_and_cost_data'].keys()) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_timetable_hour_and_cost')
         report_action.update({
             'name': '{} du {}-{} PDF'.format(title, start_date, end_date),

@@ -1223,7 +1223,7 @@ class HrPayslip(models.Model):
     def action_payslip_all_draft(self):
         active_ids = self.env.context.get('active_ids', [])
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
         payslips = self.env['hr.payslip'].search([
             ('id', 'in', active_ids),
             ('state', '=', 'cancel'),
@@ -1239,7 +1239,7 @@ class HrPayslip(models.Model):
     def action_payslip_all_done(self):
         active_ids = self.env.context.get('active_ids', [])
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
         payslips = self.env['hr.payslip'].search([
             ('id', 'in', active_ids),
             ('state', '=', 'draft'),
@@ -1255,7 +1255,7 @@ class HrPayslip(models.Model):
     def action_payslip_all_cancel(self):
         active_ids = self.env.context.get('active_ids', [])
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
         payslips = self.env['hr.payslip'].search([
             ('id', 'in', active_ids),
             ('state', 'in', ['draft', 'verify', 'done']),

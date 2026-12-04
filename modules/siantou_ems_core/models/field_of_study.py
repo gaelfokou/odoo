@@ -171,7 +171,7 @@ class OptionOfStudy(models.Model):
         options = self.env['siantou.ems.core.option'].browse(active_ids)
         options = list(options)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
 
         for option in options:
             self.update_option(option)
@@ -385,7 +385,7 @@ class SpecialtyOfStudy(models.Model):
         specialties = self.env['siantou.ems.core.specialty'].browse(active_ids)
         specialties = list(specialties)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
 
         for specialty in specialties:
             self.update_specialty(specialty)
@@ -615,7 +615,7 @@ class FieldOfStudy(models.Model):
         field_of_studies = self.env['siantou.ems.core.field_of_study'].browse(active_ids)
         field_of_studies = list(field_of_studies)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
 
         for field_of_study in field_of_studies:
             self.update_field_of_study(field_of_study)

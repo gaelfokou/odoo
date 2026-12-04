@@ -258,7 +258,7 @@ class Subject(models.Model):
         subjects = self.env['siantou.ems.core.subject'].browse(active_ids)
         subjects = list(subjects)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
         report_data = self.env['subject.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -266,7 +266,7 @@ class Subject(models.Model):
         data = report_data.print_subject_report_data(domains=domains)
 
         if len(data['docdata']['subject_data']) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_subject')
         report_action.update({
             'name': 'Cours PDF',
@@ -694,7 +694,7 @@ class ProgressReport(models.Model):
         reports = self.env['siantou.ems.core.progress.report'].browse(active_ids)
         reports = list(reports)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
         report_data = self.env['progress.report.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -702,7 +702,7 @@ class ProgressReport(models.Model):
         data = report_data.print_progress_report_data(domains=domains)
 
         if len(data['docdata']['report_data']) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_progress_report')
         report_action.update({
             'name': 'Fiches de progression PDF',
@@ -728,7 +728,7 @@ class ProgressReport(models.Model):
         reports = self.env['siantou.ems.core.progress.report'].browse(active_ids)
         reports = list(reports)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
 
         for report in reports:
             self.update_progress_report(report)
@@ -763,7 +763,7 @@ class ProgressReport(models.Model):
         reports = self.env['siantou.ems.core.progress.report'].browse(active_ids)
         reports = list(reports)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
 
         for report in reports:
             self.update_progress_report_class(report)

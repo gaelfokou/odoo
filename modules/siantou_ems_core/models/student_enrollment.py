@@ -394,7 +394,7 @@ class StudentEnrollment(models.Model):
             vals['type_cour'] = class_id.type_cour
 
         if not class_id:
-            raise UserError('Aucune classe trouvée')
+            raise UserError('Aucune classe trouvée!')
 
         if 'batch_id' not in vals:
             batch_id = self.env['siantou.ems.core.student.batch'].assign_batch(
@@ -476,7 +476,7 @@ class StudentEnrollment(models.Model):
                     ('type_cour', '=', vals['type_cour']),
                 ], limit=1)
                 if not class_id:
-                    raise UserError('Aucune classe trouvée')
+                    raise UserError('Aucune classe trouvée!')
                     # class_id = self.env['siantou.ems.core.class'].create({
                     #     'school_id': vals['school_id'],
                     #     'field_of_study_id': vals['field_of_study_id'],
@@ -585,7 +585,7 @@ class StudentEnrollment(models.Model):
         student_enrolls = self.env['oe.school.student.enrollment'].browse(active_ids)
         student_enrolls = list(student_enrolls)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
 
         for student_enroll in student_enrolls:
             self.update_enrollment(student_enroll)

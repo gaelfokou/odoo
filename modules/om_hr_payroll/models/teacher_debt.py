@@ -132,7 +132,7 @@ class TeacherDebt(models.Model):
         debts = self.env['teacher.debt'].browse(active_ids)
         debts = list(debts)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
         report_data = self.env['teacher.debt.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -140,7 +140,7 @@ class TeacherDebt(models.Model):
         data = report_data.print_debt_report_data(domains=domains)
 
         if len(data['docdata']['debt_data'].keys()) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
         report_action = self.env.ref('om_hr_payroll.action_report_debt')
         report_action.update({
             'name': '{} PDF'.format(data['docdata']['title']),

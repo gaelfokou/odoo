@@ -490,7 +490,7 @@ class HrEmployee(models.Model):
         teachers = self.env['hr.employee'].browse(active_ids)
         teachers = list(teachers)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
         report_data = self.env['teacher.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -509,7 +509,7 @@ class HrEmployee(models.Model):
                 break
 
         if len(data['docdata']['teacher_data']) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_teacher')
         report_action.update({
             'name': '{} PDF'.format(data['docdata']['title']),

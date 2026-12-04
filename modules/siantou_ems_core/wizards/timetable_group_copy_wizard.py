@@ -162,7 +162,7 @@ class TimetableGroupCopyWizard(models.TransientModel):
                     ('type_cour', '=', timetable_id.type_cour),
                 ], limit=1)
                 if not class_id:
-                    raise UserError('Aucune classe trouvée')
+                    raise UserError('Aucune classe trouvée!')
                     # class_id = self.env['siantou.ems.core.class'].create({
                     #     'school_id': timetable_id.school_id.id,
                     #     'field_of_study_id': timetable_id.field_of_study_id.id,

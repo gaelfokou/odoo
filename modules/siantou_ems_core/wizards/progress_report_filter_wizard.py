@@ -360,7 +360,7 @@ class ProgressReportFilterWizard(models.TransientModel):
             data['docdata']['title'] = '{} {}'.format(data['docdata']['title'], self.level_id.name)
 
         if len(data['docdata']['progress_report_teacher_data'].keys()) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_progress_report_teacher')
         report_action.update({
             'name': '{} PDF'.format(data['docdata']['title']),
@@ -444,12 +444,12 @@ class ProgressReportFilterWizard(models.TransientModel):
         self.env['ir.config_parameter'].sudo().set_param(f'siantou.filter_user_{self.env.user.id}', title)
 
         if len(report_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise UserError('Aucune donnée sélectionnée!')
         report_data = self.env['progress.report.print.wizard'].create({})
         data = report_data.print_progress_report_data(domains=domain, sort_type=sort_type)
 
         if len(data['docdata']['report_data']) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
 
         key_employees = {}
         for report in data['docdata']['report_data']:

@@ -140,7 +140,7 @@ class HourlyRate(models.Model):
         hourly_rates = self.env['siantou.ems.core.hourly.rate'].browse(active_ids)
         hourly_rates = list(hourly_rates)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
 
         for hourly_rate in hourly_rates:
             self.update_hourly_rate(hourly_rate)

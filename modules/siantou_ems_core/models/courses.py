@@ -245,7 +245,7 @@ class OeSchoolCourse(models.Model):
         cycles = self.env['oe.school.course'].browse(active_ids)
         cycles = list(cycles)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
 
         for cycle in cycles:
             self.update_cycle(cycle)

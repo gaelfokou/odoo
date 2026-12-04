@@ -304,7 +304,7 @@ class TeacherTimetableAttendance(models.TransientModel):
         teacher_timetable_attendances = self.env['teacher.timetable.attendance'].browse(active_ids)
         teacher_timetable_attendances = list(teacher_timetable_attendances)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
         report_data = self.env['teacher.timetable.attendance.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -312,7 +312,7 @@ class TeacherTimetableAttendance(models.TransientModel):
         data = report_data.print_teacher_timetable_attendance_report_data(domains=domains)
 
         if len(data['docdata']['teacher_timetable_attendance_data'].keys()) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
         key = list(data['docdata']['teacher_timetable_attendance_data'].keys())[0]
         start_date = datetime.strftime(data['docdata']['teacher_timetable_attendance_data'][key]['start_date'], DATE_FORMAT_FR)
         end_date = datetime.strftime(data['docdata']['teacher_timetable_attendance_data'][key]['end_date'], DATE_FORMAT_FR)
@@ -327,7 +327,7 @@ class TeacherTimetableAttendance(models.TransientModel):
         teacher_timetable_attendances = self.env['teacher.timetable.attendance'].browse(active_ids)
         teacher_timetable_attendances = list(teacher_timetable_attendances)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
         report_data = self.env['teacher.timetable.attendance.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -335,7 +335,7 @@ class TeacherTimetableAttendance(models.TransientModel):
         data = report_data.print_teacher_timetable_attendance_report_data(resume=True, domains=domains)
 
         if len(data['docdata']['teacher_timetable_attendance_data'].keys()) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
         if print_resume:
             key = list(data['docdata']['teacher_timetable_attendance_data'].keys())[0]
             start_date = datetime.strftime(data['docdata']['teacher_timetable_attendance_data'][key]['start_date'], DATE_FORMAT_FR)
@@ -376,7 +376,7 @@ class TeacherTimetableAttendance(models.TransientModel):
         teacher_timetable_attendances = self.env['teacher.timetable.attendance'].browse(active_ids)
         teacher_timetable_attendances = list(teacher_timetable_attendances)
         if len(active_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée')
+            raise ValidationError('Aucune donnée sélectionnée!')
         report_data = self.env['teacher.timetable.attendance.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -387,7 +387,7 @@ class TeacherTimetableAttendance(models.TransientModel):
             raise UserError('Aucun émargement n\'a été filtré')
 
         if len(data['docdata']['teacher_timetable_attendance_data'].keys()) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
 
         from_date = None
         to_date = None
@@ -485,7 +485,7 @@ class TeacherTimetableAttendance(models.TransientModel):
                     teacher_timetable_attendance_ids.append(timetable)
 
         if len(teacher_timetable_attendance_ids) == 0:
-            raise UserError('Aucune donnée trouvée')
+            raise UserError('Aucune donnée trouvée!')
 
         payslips = self.env['hr.payslip']
         payslips._save_teacher_timetable_attendances(teacher_timetable_attendance_ids)
