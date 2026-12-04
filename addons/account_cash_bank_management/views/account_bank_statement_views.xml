@@ -107,7 +107,7 @@
 
                         <notebook>
                             <page string="Transactions" name="statement_line_ids">
-                                <field name="line_ids" context="{'date':date}" readonly="1">
+                                <field name="line_ids" context="{'date': date}" readonly="1">
                                     <tree string="Statement lines">
                                         <field name="is_reconciled" column_invisible="True" invisible="True"/>
                                         <field name="currency_id" column_invisible="True" readonly="is_reconciled == True"/>
