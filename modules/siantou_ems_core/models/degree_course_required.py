@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api, tools, _
-from odoo.exceptions import UserError, AccessError
+from odoo.exceptions import UserError, ValidationError, AccessError
 
 
 class DegreeCourse(models.Model):

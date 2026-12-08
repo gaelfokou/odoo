@@ -1,6 +1,6 @@
 from datetime import datetime
 from odoo import models, fields, api, tools, _
-from odoo.exceptions import UserError, AccessError, ValidationError
+from odoo.exceptions import UserError, ValidationError, AccessError, ValidationError
 
 
 class FeeStruct(models.Model):

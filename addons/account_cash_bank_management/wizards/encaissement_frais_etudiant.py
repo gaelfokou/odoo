@@ -2,7 +2,7 @@
 
 from odoo import models, fields, api, exceptions, _
 
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 
 class EncaissementFraisEtudiant(models.TransientModel):
     _name = 'encaissement.frais.etudiant.wizard'
