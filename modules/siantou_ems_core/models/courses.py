@@ -49,7 +49,6 @@ class OeSchoolCourseSupervision(models.Model):
         else:
             supervisions = self.env['oe.school.course.supervision'].browse(self.ids)
             supervisions = list(supervisions)
-
         res = super(OeSchoolCourseSupervision, self).write(vals)
 
         if 'name' in vals and vals['name'] and vals['name'].strip():
@@ -242,10 +241,11 @@ class OeSchoolCourse(models.Model):
 
     def action_update_all_cycle(self):
         active_ids = self.env.context.get('active_ids', [])
-        cycles = self.env['oe.school.course'].browse(active_ids)
-        cycles = list(cycles)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        cycles = self.env['oe.school.course'].browse(active_ids)
+        cycles = list(cycles)
+
 
         for cycle in cycles:
             self.update_cycle(cycle)
@@ -263,7 +263,6 @@ class OeSchoolCourse(models.Model):
         else:
             cycles = self.env['oe.school.course'].browse(self.ids)
             cycles = list(cycles)
-
         res = super(OeSchoolCourse, self).write(vals)
 
         if 'supervision_id' in vals:
@@ -297,7 +296,6 @@ class SchoolSyllabus(models.Model):
     _description = 'Syllabu'
 
     def _get_default_acadmic_year(self):
-        """Get the default acedemic year active"""
         year_id = self.env['siantou.ems.core.year'].search([('is_active', '=', True)], limit=1)
         if not year_id:
             raise ValidationError("""Aucune année academique activé""")
@@ -542,7 +540,6 @@ class SchoolCourseSubject(models.Model):
         else:
             ues = self.env['siantou.ems.core.unite.enseignement'].browse(self.ids)
             ues = list(ues)
-
         res = super(SchoolCourseSubject, self).write(vals)
 
         if 'subject_ids' in vals:

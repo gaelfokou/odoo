@@ -202,7 +202,6 @@ class CalendarEvent(models.Model):
         else:
             events = self.env['siantou.ems.core.calendar.event'].browse(self.ids)
             events = list(events)
-
         res = super(CalendarEvent, self).write(vals)
 
         if 'is_active' in vals:

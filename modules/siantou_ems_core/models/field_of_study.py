@@ -168,10 +168,11 @@ class OptionOfStudy(models.Model):
 
     def action_update_all_option(self):
         active_ids = self.env.context.get('active_ids', [])
-        options = self.env['siantou.ems.core.option'].browse(active_ids)
-        options = list(options)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        options = self.env['siantou.ems.core.option'].browse(active_ids)
+        options = list(options)
+
 
         for option in options:
             self.update_option(option)
@@ -189,7 +190,6 @@ class OptionOfStudy(models.Model):
         else:
             options = self.env['siantou.ems.core.option'].browse(self.ids)
             options = list(options)
-
         res = super(OptionOfStudy, self).write(vals)
 
         if ('name' in vals and vals['name'] and vals['name'].strip()) or ('option_name' in vals and vals['option_name'] and vals['option_name'].strip()):
@@ -382,10 +382,11 @@ class SpecialtyOfStudy(models.Model):
 
     def action_update_all_specialty(self):
         active_ids = self.env.context.get('active_ids', [])
-        specialties = self.env['siantou.ems.core.specialty'].browse(active_ids)
-        specialties = list(specialties)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        specialties = self.env['siantou.ems.core.specialty'].browse(active_ids)
+        specialties = list(specialties)
+
 
         for specialty in specialties:
             self.update_specialty(specialty)
@@ -403,7 +404,6 @@ class SpecialtyOfStudy(models.Model):
         else:
             specialties = self.env['siantou.ems.core.specialty'].browse(self.ids)
             specialties = list(specialties)
-
         res = super(SpecialtyOfStudy, self).write(vals)
 
         if ('name' in vals and vals['name'] and vals['name'].strip()) or ('specialty_name' in vals and vals['specialty_name'] and vals['specialty_name'].strip()):
@@ -612,10 +612,11 @@ class FieldOfStudy(models.Model):
 
     def action_update_all_field_of_study(self):
         active_ids = self.env.context.get('active_ids', [])
-        field_of_studies = self.env['siantou.ems.core.field_of_study'].browse(active_ids)
-        field_of_studies = list(field_of_studies)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        field_of_studies = self.env['siantou.ems.core.field_of_study'].browse(active_ids)
+        field_of_studies = list(field_of_studies)
+
 
         for field_of_study in field_of_studies:
             self.update_field_of_study(field_of_study)

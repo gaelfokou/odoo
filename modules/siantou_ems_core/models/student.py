@@ -567,6 +567,8 @@ class Student(models.Model):
 
     def action_create_all_student_user(self):
         active_ids = self.env.context.get('active_ids', [])
+        if len(active_ids) == 0:
+            raise ValidationError('Aucune donnée sélectionnée!')
         student_ids = self.env['oe.school.student'].browse(active_ids)
         student_ids = list(student_ids)
         for student in student_ids:
@@ -622,7 +624,6 @@ class Student(models.Model):
         else:
             students = self.env['oe.school.student'].browse(self.ids)
             students = list(students)
-
         for student in students:
             student = self.env['oe.school.student'].browse(self.id)
 
@@ -656,7 +657,7 @@ class Student(models.Model):
                     ('type_cour', '=', vals['type_cour']),
                 ], limit=1)
                 if not class_id:
-                    raise UserError('Aucune classe trouvée!')
+                    raise ValidationError('Aucune classe trouvée!')
                     # class_id = self.env['siantou.ems.core.class'].create({
                     #     'school_id': vals['school_id'],
                     #     'field_of_study_id': vals['field_of_study_id'],
@@ -714,7 +715,6 @@ class Student(models.Model):
         else:
             students = self.env['oe.school.student'].browse(self.ids)
             students = list(students)
-
         class_id = None
 
         for student in students:
@@ -799,10 +799,10 @@ class Student(models.Model):
 
     def action_print_pdf(self):
         active_ids = self.env.context.get('active_ids', [])
-        students = self.env['oe.school.student'].browse(active_ids)
-        students = list(students)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        students = self.env['oe.school.student'].browse(active_ids)
+        students = list(students)
         report_data = self.env['student.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -821,7 +821,7 @@ class Student(models.Model):
                 break
 
         if len(data['docdata']['student_data']) == 0:
-            raise UserError('Aucune donnée trouvée!')
+            raise ValidationError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_student')
         report_action.update({
             'name': '{} PDF'.format(data['docdata']['title']),

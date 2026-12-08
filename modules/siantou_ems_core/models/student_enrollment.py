@@ -359,6 +359,8 @@ class StudentEnrollment(models.Model):
 
     def action_all_accepted_enrollment(self):
         active_ids = self.env.context.get('active_ids', [])
+        if len(active_ids) == 0:
+            raise ValidationError('Aucune donnée sélectionnée!')
         student_enroll_ids = self.env['oe.school.student.enrollment'].browse(active_ids)
         student_enroll_ids = list(student_enroll_ids)
         for student_enroll_id in student_enroll_ids:
@@ -371,6 +373,8 @@ class StudentEnrollment(models.Model):
 
     def action_all_rejected_enrollment(self):
         active_ids = self.env.context.get('active_ids', [])
+        if len(active_ids) == 0:
+            raise ValidationError('Aucune donnée sélectionnée!')
         student_enroll_ids = self.env['oe.school.student.enrollment'].browse(active_ids)
         student_enroll_ids = list(student_enroll_ids)
         for student_enroll_id in student_enroll_ids:
@@ -394,7 +398,7 @@ class StudentEnrollment(models.Model):
             vals['type_cour'] = class_id.type_cour
 
         if not class_id:
-            raise UserError('Aucune classe trouvée!')
+            raise ValidationError('Aucune classe trouvée!')
 
         if 'batch_id' not in vals:
             batch_id = self.env['siantou.ems.core.student.batch'].assign_batch(
@@ -442,7 +446,6 @@ class StudentEnrollment(models.Model):
         else:
             student_enrolls = self.env['oe.school.student.enrollment'].browse(self.ids)
             student_enrolls = list(student_enrolls)
-
         for student_enroll in student_enrolls:
             student_enroll = self.env['oe.school.student.enrollment'].browse(self.id)
 
@@ -476,7 +479,7 @@ class StudentEnrollment(models.Model):
                     ('type_cour', '=', vals['type_cour']),
                 ], limit=1)
                 if not class_id:
-                    raise UserError('Aucune classe trouvée!')
+                    raise ValidationError('Aucune classe trouvée!')
                     # class_id = self.env['siantou.ems.core.class'].create({
                     #     'school_id': vals['school_id'],
                     #     'field_of_study_id': vals['field_of_study_id'],
@@ -534,7 +537,6 @@ class StudentEnrollment(models.Model):
         else:
             student_enrols = self.env['oe.school.student.enrollment'].browse(self.ids)
             student_enrols = list(student_enrols)
-
         class_id = None
 
         for student_enrol in student_enrols:
@@ -582,10 +584,11 @@ class StudentEnrollment(models.Model):
 
     def action_update_all_enrollment(self):
         active_ids = self.env.context.get('active_ids', [])
-        student_enrolls = self.env['oe.school.student.enrollment'].browse(active_ids)
-        student_enrolls = list(student_enrolls)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        student_enrolls = self.env['oe.school.student.enrollment'].browse(active_ids)
+        student_enrolls = list(student_enrolls)
+
 
         for student_enroll in student_enrolls:
             self.update_enrollment(student_enroll)

@@ -4,6 +4,7 @@ from datetime import datetime
 from dateutil import relativedelta
 
 from odoo import models, fields, api, tools, _
+from odoo.exceptions import UserError, ValidationError
 
 
 class PayslipLinesContributionRegister(models.TransientModel):
@@ -17,6 +18,8 @@ class PayslipLinesContributionRegister(models.TransientModel):
 
     def print_report(self):
         active_ids = self.env.context.get('active_ids', [])
+        if len(active_ids) == 0:
+            raise ValidationError('Aucune donnée sélectionnée!')
         datas = {
              'ids': active_ids,
              'model': 'hr.contribution.register',

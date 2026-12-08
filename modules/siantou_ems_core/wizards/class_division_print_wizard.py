@@ -124,7 +124,6 @@ class ClassPrintWizard(models.TransientModel):
 
                         timetables = search_classe.timetable_ids.filtered(lambda rec: rec.subject_id.id == subject_id.id and rec.semester_id.id == semester_id.id)
                         timetables = list(timetables)
-
                         employee_ids = []
                         for timetable in timetables:
                             if timetable.employee_id.id not in employee_ids:

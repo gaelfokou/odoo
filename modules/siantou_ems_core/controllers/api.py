@@ -742,7 +742,6 @@ class DeSchool(http.Controller):
                                 # if class_id:
                                 #     data['class_id'] = class_id.id
                                 # else:
-
                                 etudiant_enrollment = http.request.env['oe.school.student.enrollment'].sudo().create(data)
                                 if etudiant_enrollment:
                                     for specialite in specialites:

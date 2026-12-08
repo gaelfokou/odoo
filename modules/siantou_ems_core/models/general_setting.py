@@ -136,7 +136,6 @@ class GeneralSetting(models.Model):
         else:
             settings = self.env['siantou.ems.core.general.setting'].browse(self.ids)
             settings = list(settings)
-
         if 'file_name' in vals:
             for setting in settings:
                 if setting.file_name and setting.file_name != vals['file_name']:
@@ -158,7 +157,6 @@ class GeneralSetting(models.Model):
         else:
             settings = self.env['siantou.ems.core.general.setting'].browse(self.ids)
             settings = list(settings)
-
         for setting in settings:
             if setting.file_name:
                 module_path = os.path.dirname(os.path.realpath(__file__))

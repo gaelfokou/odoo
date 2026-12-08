@@ -206,7 +206,6 @@ class Subject(models.Model):
         else:
             subjects = self.env['siantou.ems.core.subject'].browse(self.ids)
             subjects = list(subjects)
-
         res = super(Subject, self).write(vals)
 
         for subject in subjects:
@@ -255,10 +254,10 @@ class Subject(models.Model):
 
     def action_print_pdf(self):
         active_ids = self.env.context.get('active_ids', [])
-        subjects = self.env['siantou.ems.core.subject'].browse(active_ids)
-        subjects = list(subjects)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        subjects = self.env['siantou.ems.core.subject'].browse(active_ids)
+        subjects = list(subjects)
         report_data = self.env['subject.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -266,7 +265,7 @@ class Subject(models.Model):
         data = report_data.print_subject_report_data(domains=domains)
 
         if len(data['docdata']['subject_data']) == 0:
-            raise UserError('Aucune donnée trouvée!')
+            raise ValidationError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_subject')
         report_action.update({
             'name': 'Cours PDF',
@@ -691,10 +690,10 @@ class ProgressReport(models.Model):
 
     def action_print_pdf(self):
         active_ids = self.env.context.get('active_ids', [])
-        reports = self.env['siantou.ems.core.progress.report'].browse(active_ids)
-        reports = list(reports)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        reports = self.env['siantou.ems.core.progress.report'].browse(active_ids)
+        reports = list(reports)
         report_data = self.env['progress.report.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -702,7 +701,7 @@ class ProgressReport(models.Model):
         data = report_data.print_progress_report_data(domains=domains)
 
         if len(data['docdata']['report_data']) == 0:
-            raise UserError('Aucune donnée trouvée!')
+            raise ValidationError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_progress_report')
         report_action.update({
             'name': 'Fiches de progression PDF',
@@ -725,10 +724,11 @@ class ProgressReport(models.Model):
 
     def action_update_all_progress_report(self):
         active_ids = self.env.context.get('active_ids', [])
-        reports = self.env['siantou.ems.core.progress.report'].browse(active_ids)
-        reports = list(reports)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        reports = self.env['siantou.ems.core.progress.report'].browse(active_ids)
+        reports = list(reports)
+
 
         for report in reports:
             self.update_progress_report(report)
@@ -760,10 +760,11 @@ class ProgressReport(models.Model):
 
     def action_update_all_progress_report_class(self):
         active_ids = self.env.context.get('active_ids', [])
-        reports = self.env['siantou.ems.core.progress.report'].browse(active_ids)
-        reports = list(reports)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        reports = self.env['siantou.ems.core.progress.report'].browse(active_ids)
+        reports = list(reports)
+
 
         for report in reports:
             self.update_progress_report_class(report)
@@ -949,7 +950,6 @@ class SubjectSession(models.Model):
         else:
             sessions = self.env['siantou.ems.core.subject.session'].browse(self.ids)
             sessions = list(sessions)
-
         res = super(SubjectSession, self).write(vals)
 
         if 'is_update' not in vals or not vals['is_update']:

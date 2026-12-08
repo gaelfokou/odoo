@@ -269,7 +269,6 @@ class ProgressReportFilterWizard(models.TransientModel):
 
         timetables = self.env['siantou.ems.timetable.timetable'].search(domain, order=order).sorted(lambda rec: (rec.date, rec.id))
         timetables = list(timetables)
-
         key_timetables = {}
         for timetable in timetables:
             if not timetable.date or not timetable.day_of_week or not timetable.employee_id.id:
@@ -360,7 +359,7 @@ class ProgressReportFilterWizard(models.TransientModel):
             data['docdata']['title'] = '{} {}'.format(data['docdata']['title'], self.level_id.name)
 
         if len(data['docdata']['progress_report_teacher_data'].keys()) == 0:
-            raise UserError('Aucune donnée trouvée!')
+            raise ValidationError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_progress_report_teacher')
         report_action.update({
             'name': '{} PDF'.format(data['docdata']['title']),
@@ -399,7 +398,6 @@ class ProgressReportFilterWizard(models.TransientModel):
 
         timetables = self.env['siantou.ems.timetable.timetable'].search(domain, order=order).sorted(lambda rec: (rec.date, rec.id))
         timetables = list(timetables)
-
         timetable_ids = []
         key_timetables = {}
         for timetable in timetables:
@@ -444,12 +442,12 @@ class ProgressReportFilterWizard(models.TransientModel):
         self.env['ir.config_parameter'].sudo().set_param(f'siantou.filter_user_{self.env.user.id}', title)
 
         if len(report_ids) == 0:
-            raise UserError('Aucune donnée sélectionnée!')
+            raise ValidationError('Aucune donnée sélectionnée!')
         report_data = self.env['progress.report.print.wizard'].create({})
         data = report_data.print_progress_report_data(domains=domain, sort_type=sort_type)
 
         if len(data['docdata']['report_data']) == 0:
-            raise UserError('Aucune donnée trouvée!')
+            raise ValidationError('Aucune donnée trouvée!')
 
         key_employees = {}
         for report in data['docdata']['report_data']:

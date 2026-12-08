@@ -290,7 +290,6 @@ class ExamScore(models.Model):
         else:
             exams = self.env['siantou.ems.core.exam.score'].browse(self.ids)
             exams = list(exams)
-
         res = super(ExamScore, self).write(vals)
 
         for exam in exams:

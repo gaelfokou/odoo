@@ -190,7 +190,6 @@ class FeePayment(models.Model):
             )
             # if amount_pay<structure_frais_scol_id.amount_total:
             #     if len(pay_fees)==0:
-
             rest_diff = structure_frais_scol_id.amount_total-rec.amount
             if rec.amount<=0:
                 raise ValidationError(f'Le montant versé doit être supérieur à 0.')
@@ -292,7 +291,6 @@ class FeePayment(models.Model):
         return account_move
 
     def reset_payment(self):
-        """Cancel payment"""
         for rec in self:
             rec.facture_ids.unlink()
             rec.amount = 0.0
@@ -301,7 +299,6 @@ class FeePayment(models.Model):
             rec.status = 'none'
 
     def action_rien(self):
-        """Cancel payment"""
         for rec in self:
             pass
 

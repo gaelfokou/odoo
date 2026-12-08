@@ -10,7 +10,6 @@ class FeeSpecial(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
     def _get_default_acadmic_year(self):
-        """Get the default acedemic year active"""
         year = self.env['siantou.ems.core.year'].search(
             [('active', '=', True)], limit=1)
         if not year:
@@ -91,7 +90,6 @@ class FeeSpecial(models.Model):
 
     @api.constrains('amount')
     def _constrains_amount(self):
-        """Amount paid less or egal than amount of selected invoice"""
         for rec in self:
             if rec.amount <= 0:
                 raise UserError("""Le montant du frais spécial ne peut être égal à 0""")
@@ -153,7 +151,6 @@ class FeeSpecial(models.Model):
             rec.state = 'validate'
 
     def reset_special(self):
-        """Cancel payment"""
         for rec in self:
             rec.facture_id.unlink()
             rec.state = 'create'

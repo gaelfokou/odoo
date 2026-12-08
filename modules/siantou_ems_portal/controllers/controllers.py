@@ -929,7 +929,6 @@ class PortalAccount(portal.CustomerPortal):
 
             hourly_rates = http.request.env['siantou.ems.core.hourly.rate'].sudo().search(domain)
             hourly_rates = list(hourly_rates)
-
             min_hourly_rate = None
             min_teacher_hourly_rate = None
             if len(hourly_rates) > 0:

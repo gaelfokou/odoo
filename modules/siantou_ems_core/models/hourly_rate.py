@@ -137,10 +137,11 @@ class HourlyRate(models.Model):
 
     def action_update_all_hourly_rate(self):
         active_ids = self.env.context.get('active_ids', [])
-        hourly_rates = self.env['siantou.ems.core.hourly.rate'].browse(active_ids)
-        hourly_rates = list(hourly_rates)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        hourly_rates = self.env['siantou.ems.core.hourly.rate'].browse(active_ids)
+        hourly_rates = list(hourly_rates)
+
 
         for hourly_rate in hourly_rates:
             self.update_hourly_rate(hourly_rate)

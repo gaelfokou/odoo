@@ -1046,7 +1046,6 @@ class EducationClass(models.Model):
         else:
             classes = self.env['siantou.ems.core.class'].browse(self.ids)
             classes = list(classes)
-
         res = super(EducationClass, self).write(vals)
 
         if 'is_timetable_active' in vals:
@@ -1410,10 +1409,10 @@ class EducationClass(models.Model):
 
     def action_print_pdf(self):
         active_ids = self.env.context.get('active_ids', [])
-        classes = self.env['siantou.ems.core.class'].browse(active_ids)
-        classes = list(classes)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        classes = self.env['siantou.ems.core.class'].browse(active_ids)
+        classes = list(classes)
         report_data = self.env['class.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -1432,7 +1431,7 @@ class EducationClass(models.Model):
                 break
 
         if len(data['docdata']['class_data']) == 0:
-            raise UserError('Aucune donnée trouvée!')
+            raise ValidationError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_class')
         report_action.update({
             'name': '{} PDF'.format(data['docdata']['title']),
@@ -1466,7 +1465,7 @@ class EducationClass(models.Model):
                 break
 
         if len(data['docdata']['class_data']) == 0:
-            raise UserError('Aucune donnée trouvée!')
+            raise ValidationError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_class')
         report_action.update({
             'name': '{} PDF'.format(data['docdata']['title']),
@@ -1538,11 +1537,10 @@ class EducationClass(models.Model):
 
     def action_remove_all_duplicate_class(self):
         active_ids = self.env.context.get('active_ids', [])
-        classes = self.env['siantou.ems.core.class'].browse(active_ids)
-        classes = list(classes)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
-
+        classes = self.env['siantou.ems.core.class'].browse(active_ids)
+        classes = list(classes)
         self.remove_duplicate_class(classes)
 
         return {
@@ -1592,11 +1590,10 @@ class EducationClass(models.Model):
 
     def action_update_all_group_class(self):
         active_ids = self.env.context.get('active_ids', [])
-        classes = self.env['siantou.ems.core.class'].browse(active_ids)
-        classes = list(classes)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
-
+        classes = self.env['siantou.ems.core.class'].browse(active_ids)
+        classes = list(classes)
         for classe in classes:
             self.update_group_class(classe)
 
@@ -1607,11 +1604,10 @@ class EducationClass(models.Model):
 
     def action_update_dashboard_class(self):
         active_ids = self.env.context.get('active_ids', [])
-        classes = self.env['siantou.ems.core.class'].browse(active_ids)
-        classes = list(classes)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
-
+        classes = self.env['siantou.ems.core.class'].browse(active_ids)
+        classes = list(classes)
         for classe in classes:
             classe._compute_students_call()
             classe._compute_timetables()
@@ -1646,10 +1642,10 @@ class EducationClass(models.Model):
 
     def action_print_class_subject_pdf(self):
         active_ids = self.env.context.get('active_ids', [])
-        classes = self.env['siantou.ems.core.class'].browse(active_ids)
-        classes = list(classes)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        classes = self.env['siantou.ems.core.class'].browse(active_ids)
+        classes = list(classes)
         report_data = self.env['class.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -1668,7 +1664,7 @@ class EducationClass(models.Model):
                 break
 
         if len(data['docdata']['subject_data']) == 0:
-            raise UserError('Aucune donnée trouvée!')
+            raise ValidationError('Aucune donnée trouvée!')
 
         subjects = {}
 

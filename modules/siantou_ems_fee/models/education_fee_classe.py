@@ -34,7 +34,6 @@ class EducationFeeClass(models.Model):
 
     @api.depends('state')
     def _compute_amount(self):
-        """Determine le montant total des frais pour la filière"""
         for rec in self:
             rec.amount = 0  
             total = 0
@@ -87,18 +86,15 @@ class EducationFeeClass(models.Model):
             rec.state = 'confirm'
 
     def generate_fees(self):
-        """Generation des factures pour une scolarite normale pour la classe"""
         for rec in self:
             students = rec.field_of_study_id.student_ids.filtered(lambda x: x.state == 'draft')
             rec._student_generate_fees(students)
             rec.action_validate()
 
     def send_fees_mail(self):
-        """Generation et envoie des factures par etudiants au parents"""
         pass
 
     def print_fees(self):
-        """impression des factures pour la classe"""
         docids = []
         for rec in self:
             docids = rec.field_of_study_id.student_ids.ids
@@ -106,7 +102,6 @@ class EducationFeeClass(models.Model):
         return self.env.ref('siantou_ems_fee.action_fees_student').report_action(docids)
 
     def _student_generate_fees(self, students):
-        """Genere les frais pour etudiants"""
         self.ensure_one()
         account_move_obj = self.env['account.move']
         structure_obj = self.env['siantou.ems.fee.structure']

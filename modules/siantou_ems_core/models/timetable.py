@@ -1107,7 +1107,6 @@ class Timetable(models.Model):
                     ])
 
                 timetables = list(timetables)
-
                 total_worked_hours = 0.0
                 key_timetables = {}
                 for timetable in timetables:
@@ -1174,7 +1173,6 @@ class Timetable(models.Model):
                 ]).filtered(lambda rec: rec.date and rec.day_of_week and rec.date >= start_date and rec.date <= end_date)
 
                 timetables = list(timetables)
-
                 total_worked_hours = 0.0
                 key_timetables = {}
                 for timetable in timetables:
@@ -1250,7 +1248,6 @@ class Timetable(models.Model):
             else:
                 timetables = self.env['siantou.ems.timetable.timetable'].browse(self.ids)
                 timetables = list(timetables)
-
             for timetable in timetables:
                 if not self.env.user.has_group('base.user_root') and not self.env.user.has_group('base.user_admin') and self.env.user.id != 2:
                     if timetable.status in ['present', 'permission']:
@@ -1296,7 +1293,6 @@ class Timetable(models.Model):
         else:
             timetables = self.env['siantou.ems.timetable.timetable'].browse(self.ids)
             timetables = list(timetables)
-
         for timetable in timetables:
             if not self.env.user.has_group('base.user_root') and not self.env.user.has_group('base.user_admin') and self.env.user.id != 2:
                 if timetable.status in ['present', 'permission']:
@@ -1323,7 +1319,6 @@ class Timetable(models.Model):
         else:
             timetables = self.env['siantou.ems.timetable.timetable'].browse(self.ids)
             timetables = list(timetables)
-
         class_id = None
         employee_id = None
 
@@ -1445,7 +1440,7 @@ class Timetable(models.Model):
                 break
 
         if len(data['docdata']['timetable_data'].keys()) == 0:
-            raise UserError('Aucune donnée trouvée!')
+            raise ValidationError('Aucune donnée trouvée!')
 
         if print_type == 'calendar':
             report_action = self.env.ref('siantou_ems_core.action_report_timetable_calendar')
@@ -1459,6 +1454,8 @@ class Timetable(models.Model):
 
     def action_present_timetable(self):
         active_ids = self.env.context.get('active_ids', [])
+        if len(active_ids) == 0:
+            raise ValidationError('Aucune donnée sélectionnée!')
         timetable_ids = self.env['siantou.ems.timetable.timetable'].browse(active_ids)
         timetable_ids = list(timetable_ids)
         for timetable in timetable_ids:
@@ -1478,6 +1475,8 @@ class Timetable(models.Model):
 
     def action_absent_timetable(self):
         active_ids = self.env.context.get('active_ids', [])
+        if len(active_ids) == 0:
+            raise ValidationError('Aucune donnée sélectionnée!')
         timetable_ids = self.env['siantou.ems.timetable.timetable'].browse(active_ids)
         timetable_ids = list(timetable_ids)
         for timetable in timetable_ids:
@@ -1492,6 +1491,8 @@ class Timetable(models.Model):
 
     def action_delay_timetable(self):
         active_ids = self.env.context.get('active_ids', [])
+        if len(active_ids) == 0:
+            raise ValidationError('Aucune donnée sélectionnée!')
         timetable_ids = self.env['siantou.ems.timetable.timetable'].browse(active_ids)
         timetable_ids = list(timetable_ids)
         for timetable in timetable_ids:
@@ -1632,10 +1633,11 @@ class Timetable(models.Model):
 
     def action_update_all_timetable(self):
         active_ids = self.env.context.get('active_ids', [])
-        timetables = self.env['siantou.ems.timetable.timetable'].browse(active_ids)
-        timetables = list(timetables)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        timetables = self.env['siantou.ems.timetable.timetable'].browse(active_ids)
+        timetables = list(timetables)
+
 
         for timetable in timetables:
             self.update_timetable(timetable)
@@ -1980,7 +1982,6 @@ class TimetableGroup(models.Model):
         else:
             groups = self.env['siantou.ems.timetable.group'].browse(self.ids)
             groups = list(groups)
-
         res = super(TimetableGroup, self).write(vals)
 
         # for group in groups:

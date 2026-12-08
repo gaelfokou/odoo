@@ -350,7 +350,6 @@ class TeacherTimetableAttendanceFilterWizard(models.TransientModel):
 
             hourly_rates = self.env['siantou.ems.core.hourly.rate'].search(domain)
             hourly_rates = list(hourly_rates)
-
             min_hourly_rate = None
             min_teacher_hourly_rate = None
             if len(hourly_rates) > 0:

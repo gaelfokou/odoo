@@ -7,7 +7,6 @@ def create_payment(payment_obj, montant, name, currency_id, journal_id,
                    partner_id, partner_type, date, payment_method_id,
                    payment_method_type, facture_id, transaction_id=False,
                    destination_journal_id=None):
-
     values = {
         'ref': name,
         "amount": montant or 0.0,

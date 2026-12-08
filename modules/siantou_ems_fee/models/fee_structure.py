@@ -108,12 +108,10 @@ class FeeStructure(models.Model):
             self.type_paiement='pt'
 
     def validate_structure_payment(self):
-        """Validate"""
         for rec in self:
             rec.state = 'validate'
 
     def cancel_structure_payment(self):
-        """cancel"""
         for rec in self:
             rec.state = 'create'
 
@@ -356,12 +354,10 @@ class FeeMoratoire(models.Model):
     )
 
     def validate_moratoire(self):
-        """validate moratoire"""
         for rec in self:
             rec.state = 'validate'
 
     def cancel_moratoire(self):
-        """Cancel moratoire"""
         for rec in self:
             rec.state = 'create'
 

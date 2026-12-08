@@ -109,7 +109,6 @@ class CheckPriority(models.Model):
 
     # Fonction pour calculer les heures assignées à un enseignant dans la semaine
     def get_assigned_hours(self, employee, date):
-
         monday_of_week = date - timedelta(days=date.weekday())
         sunday_of_week = monday_of_week + timedelta(days=6)
 

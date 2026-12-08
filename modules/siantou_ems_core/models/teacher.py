@@ -409,7 +409,6 @@ class HrEmployee(models.Model):
         else:
             employees = self.env['hr.employee'].browse(self.ids)
             employees = list(employees)
-
         res = super(HrEmployee, self).write(vals)
 
         for employee in employees:
@@ -431,6 +430,8 @@ class HrEmployee(models.Model):
 
     def action_create_all_employee_user(self):
         active_ids = self.env.context.get('active_ids', [])
+        if len(active_ids) == 0:
+            raise ValidationError('Aucune donnée sélectionnée!')
         employee_ids = self.env['hr.employee'].browse(active_ids)
         employee_ids = list(employee_ids)
         for employee in employee_ids:
@@ -443,6 +444,8 @@ class HrEmployee(models.Model):
 
     def action_update_all_employee_identifier(self):
         active_ids = self.env.context.get('active_ids', [])
+        if len(active_ids) == 0:
+            raise ValidationError('Aucune donnée sélectionnée!')
         employee_ids = self.env['hr.employee'].browse(active_ids)
         employee_ids = list(employee_ids)
         for employee in employee_ids:
@@ -487,10 +490,10 @@ class HrEmployee(models.Model):
 
     def action_print_pdf(self):
         active_ids = self.env.context.get('active_ids', [])
-        teachers = self.env['hr.employee'].browse(active_ids)
-        teachers = list(teachers)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        teachers = self.env['hr.employee'].browse(active_ids)
+        teachers = list(teachers)
         report_data = self.env['teacher.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -509,7 +512,7 @@ class HrEmployee(models.Model):
                 break
 
         if len(data['docdata']['teacher_data']) == 0:
-            raise UserError('Aucune donnée trouvée!')
+            raise ValidationError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_teacher')
         report_action.update({
             'name': '{} PDF'.format(data['docdata']['title']),

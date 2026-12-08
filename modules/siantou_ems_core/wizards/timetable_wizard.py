@@ -109,7 +109,6 @@ class TimetableWizard(models.TransientModel):
                 ('is_active', '=', False),
             ])
             slots = list(slots)
-
             available_slotitem = None
             for slot in slots:
                 specialty_ids = list(slot.specialty_ids)
@@ -130,7 +129,6 @@ class TimetableWizard(models.TransientModel):
                 ])
 
             slots = list(slots)
-
             active_slotitems = []
             not_active_slotitems = []
             for slot in slots:
@@ -337,7 +335,6 @@ class TimetableWizard(models.TransientModel):
         availabilities = teacher.teacher_availability_ids.filtered(lambda rec: (rec.day_of_week == str(date.weekday())) and (rec.end_time >= end_time and rec.start_time <= start_time))
 
         availabilities = list(availabilities)
-
         if len(availabilities) > 0:
             return teacher
 

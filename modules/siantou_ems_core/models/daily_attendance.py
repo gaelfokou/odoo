@@ -38,10 +38,10 @@ class DailyAttendance(models.Model):
 
     def action_print_pdf(self):
         active_ids = self.env.context.get('active_ids', [])
-        attendances = self.env['daily.attendance'].browse(active_ids)
-        attendances = list(attendances)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        attendances = self.env['daily.attendance'].browse(active_ids)
+        attendances = list(attendances)
         report_data = self.env['daily.attendance.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -49,7 +49,7 @@ class DailyAttendance(models.Model):
         data = report_data.print_daily_attendance_report_data(domains=domains)
 
         if len(data['docdata']['attendance_data']) == 0:
-            raise UserError('Aucune donnée trouvée!')
+            raise ValidationError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_daily_attendance')
         report_action.update({
             'name': 'Présences PDF',

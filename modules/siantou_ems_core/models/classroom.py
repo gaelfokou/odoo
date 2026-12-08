@@ -228,10 +228,10 @@ class Classroom(models.Model):
 
     def action_print_pdf(self):
         active_ids = self.env.context.get('active_ids', [])
-        classrooms = self.env['siantou.ems.core.building.classroom'].browse(active_ids)
-        classrooms = list(classrooms)
         if len(active_ids) == 0:
             raise ValidationError('Aucune donnée sélectionnée!')
+        classrooms = self.env['siantou.ems.core.building.classroom'].browse(active_ids)
+        classrooms = list(classrooms)
         report_data = self.env['classroom.print.wizard'].create({})
         domains = [
             ('id', 'in', active_ids)
@@ -239,7 +239,7 @@ class Classroom(models.Model):
         data = report_data.print_classroom_report_data(domains=domains)
 
         if len(data['docdata']['classroom_data']) == 0:
-            raise UserError('Aucune donnée trouvée!')
+            raise ValidationError('Aucune donnée trouvée!')
         report_action = self.env.ref('siantou_ems_core.action_report_classroom')
         report_action.update({
             'name': 'Salles de classe PDF',

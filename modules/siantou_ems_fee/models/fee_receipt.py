@@ -9,8 +9,6 @@ class FeeReceipts(models.Model):
     _inherit = 'account.move'
 
     def _get_default_acadmic_year(self):
-        """Get the default acedemic year active"""
-
         year = self.env['siantou.ems.core.year'].search([('active', '=', True)], limit=1)
 
         if not year:
@@ -21,7 +19,6 @@ class FeeReceipts(models.Model):
 
     @api.onchange('fee_structure')
     def _get_fee_lines(self):
-        """Set default fee lines based on selected fee structure"""
         lines = []
         for item in self:
             for line in item.fee_structure.fee_type_ids:
@@ -92,7 +89,6 @@ class FeeReceipts(models.Model):
 
     @api.onchange('fee_category_id')
     def _get_fee_structure(self):
-        """ Set domain for fee structure based on category"""
         self.invoice_line_ids = None
         return {
             'domain': {
@@ -153,7 +149,6 @@ class InvoiceLineInherit(models.Model):
 
     @api.onchange('product_id')
     def _get_category_domain(self):
-        """Set domain for invoice lines depend on selected category"""
         if self.move_id.fee_category_id:
             fee_types = self.env['siantou.ems.fee.type'].search([('category_id', '=', self.move_id.fee_category_id.id)])
             fee_list = []

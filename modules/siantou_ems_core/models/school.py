@@ -100,7 +100,6 @@ class School(models.Model):
         else:
             schools = self.env['siantou.ems.core.school'].browse(self.ids)
             schools = list(schools)
-
         res = super(School, self).write(vals)
 
         if 'name' in vals and vals['name'] and vals['name'].strip():

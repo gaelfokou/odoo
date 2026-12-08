@@ -223,7 +223,6 @@ class HrPayslip(models.Model):
 
         daily_attendances = self.env['daily.attendance'].search(domain, order='punching_time asc').filtered(lambda rec: UTC_TZ.localize(rec.punching_time) >= datetime_before and UTC_TZ.localize(rec.punching_time) <= datetime_after).sorted(lambda rec: UTC_TZ.localize(rec.punching_time))
         daily_attendances = list(daily_attendances)
-
         return daily_attendances
 
     def filter_daily_attendance_teacher(self, current_date, end_time, start_time, employee=None):
