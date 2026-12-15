@@ -77,7 +77,7 @@ export class OwlRequestTrackDashboard extends Component {
         Object.keys(self.state).map((key_type_request, i) => {
             Object.keys(self.state[key_type_request].data).map(async (key_status, j) => {
                 console.log(`${key_type_request} - ${key_status} : ${self.state[key_type_request].data[key_status]}`)
-                self.state[key_type_request].data[key_status].value = await this.orm.searchCount("siantou.ems.core.request.track", [["type_request", "=", key_type_request], ["status", "=", key_status]])
+                self.state[key_type_request].data[key_status].value = await this.orm.searchCount('siantou.ems.core.request.track', [['type_request', '=', key_type_request], ['status', '=', key_status]])
             })
         })
     }
@@ -86,7 +86,7 @@ export class OwlRequestTrackDashboard extends Component {
         console.log(`${type_request} - ${status}`)
         // let context = {group_by: ['status']};
         let context = {search_default_group_by_status: 1};
-        let domain = [["type_request", "=", type_request], ["status", "=", status]];
+        let domain = [['type_request', '=', type_request], ['status', '=', status]];
         let title_request = '';
         if (type_request == 'academic_information') {
             title_request = 'Requêtes informations académiques';
@@ -104,7 +104,7 @@ export class OwlRequestTrackDashboard extends Component {
             title_status = 'traitées';
         }
         let name = `${title_request} ${title_status}`
-        let list_view = await this.orm.searchRead("ir.model.data", [["name", "=", "view_request_track_tree"]], ["res_id"])
+        let list_view = await this.orm.searchRead('ir.model.data', [['name', '=', "view_request_track_tree"]], ['res_id'])
 
         this.action.doAction({
             type: "ir.actions.act_window",

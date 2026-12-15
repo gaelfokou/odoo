@@ -89,7 +89,7 @@ export class OwlSalesDashboard extends Component {
             if (userData.length > 0) {
                 self.state.userData = userData[0];
             }
-            const groupData = await self.orm.searchRead("res.groups", [["name", "=", "Tableau de bord - admin"]])
+            const groupData = await self.orm.searchRead('res.groups', [['name', '=', "Tableau de bord - admin"]])
             console.log("Group Details :", groupData);
             if (groupData.length > 0) {
                 self.state.groupData = groupData[0];
@@ -147,7 +147,7 @@ export class OwlSalesDashboard extends Component {
 		const self = this;
         let studentCount = 0;
         try {
-            let classes = await self.orm.searchRead("siantou.ems.core.class", [["year_id", "=", parseInt(self.state.year.value)]]);
+            let classes = await self.orm.searchRead('siantou.ems.core.class', [['year_id', '=', parseInt(self.state.year.value)]]);
             await classes.map(async (classe, i) => {
                 studentCount += classe.number_of_student;
             })
@@ -163,11 +163,11 @@ export class OwlSalesDashboard extends Component {
         try {
             const [studentCount, cycleCount, ecoleCount, campusCount, teacherCount, filiereCount] = await Promise.all([
                 self.getStudentCount(),
-                self.orm.searchCount("oe.school.course", [["year_id", "=", parseInt(self.state.year.value)]]),
-                self.orm.searchCount("siantou.ems.core.school", [["year_id", "=", parseInt(self.state.year.value)]]),
-                self.orm.searchCount("siantou.ems.core.campus", [["year_id", "=", parseInt(self.state.year.value)]]),
-                self.orm.searchCount("hr.employee", [["is_teacher", "=", true]]),
-                self.orm.searchCount("siantou.ems.core.field_of_study", [["year_id", "=", parseInt(self.state.year.value)]])
+                self.orm.searchCount('oe.school.course', [['year_id', '=', parseInt(self.state.year.value)]]),
+                self.orm.searchCount('siantou.ems.core.school', [['year_id', '=', parseInt(self.state.year.value)]]),
+                self.orm.searchCount('siantou.ems.core.campus', [['year_id', '=', parseInt(self.state.year.value)]]),
+                self.orm.searchCount('hr.employee', [['is_teacher', '=', true]]),
+                self.orm.searchCount('siantou.ems.core.field_of_study', [['year_id', '=', parseInt(self.state.year.value)]])
             ]);
             self.state.students.value = studentCount;
             self.state.cycles.value = cycleCount;
@@ -184,9 +184,9 @@ export class OwlSalesDashboard extends Component {
     async getBarChartDatas() {
 		const self = this;
         try {
-            const cycles = await self.orm.searchRead("oe.school.course", [["year_id", "=", parseInt(self.state.year.value)]])
+            const cycles = await self.orm.searchRead('oe.school.course', [['year_id', '=', parseInt(self.state.year.value)]])
             await cycles.map(async (cycle, i) => {
-                let studentCount = await self.orm.searchCount("oe.school.student", [["cycle_id", "=", cycle.id]])
+                let studentCount = await self.orm.searchCount('oe.school.student', [['cycle_id', '=', cycle.id]])
                 self.state.datas.push({
                     name: cycle.name,
                     value: studentCount
@@ -201,11 +201,11 @@ export class OwlSalesDashboard extends Component {
     async getTearcherDatas() {
 		const self = this;
         try {
-            // const teacher_vac = await self.orm.searchCount("hr.employee", [["is_teacher", "=", true], ["is_permanent", "=", false]])
-            // const teacher_perm = await self.orm.searchCount("hr.employee", [["is_teacher", "=", true], ["is_permanent", "=", true]])
+            // const teacher_vac = await self.orm.searchCount('hr.employee', [['is_teacher', '=', true], ['is_permanent', '=', false]])
+            // const teacher_perm = await self.orm.searchCount('hr.employee', [['is_teacher', '=', true], ['is_permanent', '=', true]])
             const [teacher_vac, teacher_perm] = await Promise.all([
-                self.orm.searchCount("hr.employee", [["is_teacher", "=", true], ["is_permanent", "=", false]]),
-                self.orm.searchCount("hr.employee", [["is_teacher", "=", true], ["is_permanent", "=", true]])
+                self.orm.searchCount('hr.employee', [['is_teacher', '=', true], ['is_permanent', '=', false]]),
+                self.orm.searchCount('hr.employee', [['is_teacher', '=', true], ['is_permanent', '=', true]])
             ]);
             self.state.doughTearchers.push({
                 name:"Enseignants vacataires",
@@ -224,9 +224,9 @@ export class OwlSalesDashboard extends Component {
     async getFiliereDatas() {
 		const self = this;
         try {
-            const filieres = await this.orm.searchRead("siantou.ems.core.field_of_study", [["year_id", "=", parseInt(self.state.year.value)]])
+            const filieres = await this.orm.searchRead('siantou.ems.core.field_of_study', [['year_id', '=', parseInt(self.state.year.value)]])
             await filieres.map(async (filiere, i) => {
-                const classes = await this.orm.searchRead("siantou.ems.core.class", [["field_of_study_id", "=", filiere.id]])
+                const classes = await this.orm.searchRead('siantou.ems.core.class', [['field_of_study_id', '=', filiere.id]])
                 let nbre = 0;
                 await classes.map(async (classe, i) => {
                     nbre += classe.student_ids.length;
@@ -245,10 +245,10 @@ export class OwlSalesDashboard extends Component {
     async getSchoolsDatas() {
 		const self = this;
         try {
-            const ecoles = await self.orm.searchRead("siantou.ems.core.school", [["year_id", "=", parseInt(self.state.year.value)]])
+            const ecoles = await self.orm.searchRead('siantou.ems.core.school', [['year_id', '=', parseInt(self.state.year.value)]])
             await ecoles.map(async (ecole, i) => {
                 let nbre = 0;
-                const classes = await self.orm.searchRead("siantou.ems.core.class", [["school_id", "=", ecole.id]]);
+                const classes = await self.orm.searchRead('siantou.ems.core.class', [['school_id', '=', ecole.id]]);
                 await classes.map(async (classe, i) => {
                     nbre += classe.number_of_student;
                 })
