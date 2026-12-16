@@ -98,11 +98,11 @@ class FeeSpecial(models.Model):
     def _onchange_student_id(self):
         for rec in self:
             rec.structure_frais_request_domain = [
-                ('level_id','=',rec.student_id.level_id.id),
-                ('field_of_study_ids','in',rec.student_id.field_of_study_id.id),
-                ('academic_year','=',rec.academic_year_id.id),
-                ('type_inclusion_fee','=', 'fee_spec'),
-                ('state','=', 'validate'),
+                ('level_id', '=', rec.student_id.level_id.id),
+                ('field_of_study_ids', 'in', rec.student_id.field_of_study_id.id),
+                ('academic_year', '=', rec.academic_year_id.id),
+                ('type_inclusion_fee', '=', 'fee_spec'),
+                ('state', '=', 'validate'),
             ]
 
     @api.onchange('fee_structure_id')
@@ -197,17 +197,17 @@ class FeeSpecial(models.Model):
         vals['name'] = self.env['ir.sequence'].next_by_code(
             'siantou.ems.fee.special')
         student_id = self.env['oe.school.student'].search(
-            [('id','=',vals['student_id'])],
+            [('id', '=', vals['student_id'])],
             limit=1
         )
         structure_frais_id = self.env['siantou.ems.fee.structure'].search(
-            [('id','=',vals['fee_structure_id'])],
+            [('id', '=', vals['fee_structure_id'])],
             limit=1
         )
         pay_fee = self.env['siantou.ems.fee.special'].sudo().search([
-                ('fee_structure_id','=',structure_frais_id.id),
-                ('student_id','=',student_id.id),
-                ('academic_year_id','=',vals['academic_year_id']),
+                ('fee_structure_id', '=', structure_frais_id.id),
+                ('student_id', '=', student_id.id),
+                ('academic_year_id', '=', vals['academic_year_id']),
             ],
             limit=1
         )

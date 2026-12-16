@@ -151,7 +151,7 @@ class FeeStructure(models.Model):
         #     ('level_id', '=', level_id),
         #     ('type_frais_id', '=', type_frais_id),
         #     ('type_paiement', '=', type_paiement),
-        #     ('field_of_study_ids','in', field_of_study_ids[0]),
+        #     ('field_of_study_ids', 'in', field_of_study_ids[0]),
         # ])
         # if structure_frais_id:
         #     raise ValidationError(f"Il y'a une structure de frais qui existe déjà pour le niveau sélectionné et contenant toutes ou certaines des filières sélectionnées.")
@@ -184,8 +184,8 @@ class FeeStructure(models.Model):
             journal_id = rec.type_frais_id.category_id.journal_id
             for field_of_study_id in rec.field_of_study_ids:
                 student_ids = field_of_study_id.student_ids.search([
-                    ('level_id','=',rec.level_id.id),
-                    ('field_of_study_id','=',field_of_study_id.id),
+                    ('level_id', '=', rec.level_id.id),
+                    ('field_of_study_id', '=', field_of_study_id.id),
                 ])
                 _logger.info(f"Nombres d'étudiants :: {len(student_ids)}")
                 if student_ids:
@@ -218,12 +218,12 @@ class FeeStructure(models.Model):
 
                                 if rec.type_inclusion_fee=='fee_scol':
                                     account_move_ids = self.env['account.move'].search([
-                                            ('partner_id','=',student_id.partner_id.id),
-                                            ('type_inclusion_fee','=','fee_scol'),
-                                            ('year_id','=',rec.academic_year.id),
-                                            ('level_id','=',student_id.level_id.id),
-                                            ('field_of_study_id','=',student_id.field_of_study_id.id),
-                                            ('cycle_id','=',student_id.field_of_study_id.cycle_id.id),
+                                            ('partner_id', '=', student_id.partner_id.id),
+                                            ('type_inclusion_fee', '=', 'fee_scol'),
+                                            ('year_id', '=', rec.academic_year.id),
+                                            ('level_id', '=', student_id.level_id.id),
+                                            ('field_of_study_id', '=', student_id.field_of_study_id.id),
+                                            ('cycle_id', '=', student_id.field_of_study_id.cycle_id.id),
                                         ]
                                     )
                                     _logger.info(account_move_ids)
@@ -250,12 +250,12 @@ class FeeStructure(models.Model):
 
                                 elif rec.type_inclusion_fee=='fee_spec':
                                     account_move_id = self.env['account.move'].search([
-                                            ('partner_id','=',student_id.partner_id.id),
-                                            ('type_inclusion_fee','=','fee_spec'),
-                                            ('year_id','=',rec.academic_year.id),
-                                            ('level_id','=',student_id.level_id.id),
-                                            ('field_of_study_id','=',student_id.field_of_study_id.id),
-                                            ('cycle_id','=',student_id.field_of_study_id.cycle_id.id),
+                                            ('partner_id', '=', student_id.partner_id.id),
+                                            ('type_inclusion_fee', '=', 'fee_spec'),
+                                            ('year_id', '=', rec.academic_year.id),
+                                            ('level_id', '=', student_id.level_id.id),
+                                            ('field_of_study_id', '=', student_id.field_of_study_id.id),
+                                            ('cycle_id', '=', student_id.field_of_study_id.cycle_id.id),
                                         ],
                                         limit=1
                                     )

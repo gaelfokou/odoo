@@ -177,16 +177,16 @@ class FeePayment(models.Model):
 
             # pay_fees = self.env['education.fee.payment'].sudo().search([
             #     ('id','!=',rec.id),
-            #     ('structure_frais_id','=',structure_frais_scol_id.id),
-            #     ('student_id','=',rec.student_id.id),
-            #     ('year_id','=',rec.year_id.id),
+            #     ('structure_frais_id', '=', structure_frais_scol_id.id),
+            #     ('student_id', '=', rec.student_id.id),
+            #     ('year_id', '=', rec.year_id.id),
             # ])
             # amount_pay = 0
             # for pay in pay_fees:
             #     amount_pay = amount_pay + sum([p_line.amount_total for p_line in pay.facture_ids])
 
             lines = self.env['siantou.ems.fee.structure.lines'].sudo().search(
-                [('fee_structure_id','=',structure_frais_scol_id.id)],
+                [('fee_structure_id', '=', structure_frais_scol_id.id)],
             )
             # if amount_pay<structure_frais_scol_id.amount_total:
             #     if len(pay_fees)==0:
@@ -341,14 +341,14 @@ class FeePayment(models.Model):
     def _onchange_student_id(self):
         for rec in self:
             rec.structure_frais_request_domain = [
-                ('level_id','=',rec.student_id.level_id.id),
-                ('field_of_study_ids','in',rec.student_id.field_of_study_id.id),
-                ('academic_year','=',rec.year_id.id),
-                ('type_inclusion_fee','=', 'fee_scol'),
-                ('state','=', 'validate'),
+                ('level_id', '=', rec.student_id.level_id.id),
+                ('field_of_study_ids', 'in', rec.student_id.field_of_study_id.id),
+                ('academic_year', '=', rec.year_id.id),
+                ('type_inclusion_fee', '=', 'fee_scol'),
+                ('state', '=', 'validate'),
             ]
             moratoire_id = self.env['siantou.ems.fee.moratoire'].search(
-                [('student_id','=',rec.student_id.id)],
+                [('student_id', '=', rec.student_id.id)],
                 limit=1
             )
             if moratoire_id:
@@ -364,17 +364,17 @@ class FeePayment(models.Model):
             'education.fees.payment'
         )
         student_id = self.env['oe.school.student'].search(
-            [('id','=',vals['student_id'])],
+            [('id', '=', vals['student_id'])],
             limit=1
         )
         structure_frais_id = self.env['siantou.ems.fee.structure'].search(
-            [('id','=',vals['structure_frais_id'])],
+            [('id', '=', vals['structure_frais_id'])],
             limit=1
         )
         pay_fee = self.env['education.fee.payment'].sudo().search([
-                ('structure_frais_id','=',structure_frais_id.id),
-                ('student_id','=',student_id.id),
-                ('year_id','=',vals['year_id']),
+                ('structure_frais_id', '=', structure_frais_id.id),
+                ('student_id', '=', student_id.id),
+                ('year_id', '=', vals['year_id']),
             ],
             limit=1
         )

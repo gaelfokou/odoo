@@ -82,7 +82,7 @@ class FeeToCompleteFeePaymentWizard(models.TransientModel):
                 raise ValidationError(f"Aucune paiement disponible pour {payment_id.student_id.name} pour l'année {year_id.name}")
 
             moratoire_id = self.env['siantou.ems.fee.moratoire'].search(
-                [('student_id','=',payment_id.student_id.id)],
+                [('student_id', '=', payment_id.student_id.id)],
                 limit=1
             )
             if moratoire_id:
@@ -108,7 +108,7 @@ class FeeToCompleteFeePaymentWizard(models.TransientModel):
                     raise ValidationError(f"Les comptes de créance ou de revenus ne sont pas configurés dans le journal. Veuillez vérifier la configuration.")
 
                 lines = self.env['siantou.ems.fee.structure.lines'].sudo().search(
-                    [('fee_structure_id','=',structure_frais_scol_id.id)],
+                    [('fee_structure_id', '=', structure_frais_scol_id.id)],
                 )
                 tranches_remplit = []
                 tranches_non_remplit = []
@@ -130,7 +130,7 @@ class FeeToCompleteFeePaymentWizard(models.TransientModel):
                 objs_tranche_no_use = []
                 new_ids_tranche_no_use = []
                 for id in ids_tranche_no_use:
-                    line = lines.search([('id','=',id)], limit=1)
+                    line = lines.search([('id', '=', id)], limit=1)
                     objs_tranche_no_use.append(line)
                     new_ids_tranche_no_use.append(line.id)
 
